@@ -1,0 +1,582 @@
+<!DOCTYPE html> <!-- Declares the document type as HTML5 -->
+<html lang="en"> <!-- Sets the primary language of the page to English -->
+<head> <!-- Container for metadata and external stylesheets -->
+  <meta charset="UTF-8" /> <!-- Ensures proper character encoding for symbols and text -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Enables responsive scaling on mobile and tablet screens -->
+  <title>BMW USA | Navbar & Hero </title> <!-- Sets the browser tab title -->
+  <link rel="stylesheet" href="/css/style.css" /> <!-- Links the external CSS stylesheet file -->
+</head> <!-- Closes the head section -->
+<body> <!-- Main container for all visible webpage content -->
+
+  <!-- ================= NAVBAR START ================= -->
+  <header class="site-header"> <!-- Top header wrapper spanning full width -->
+    <div class="navbar-container"> <!-- Inner wrapper aligning navbar items and thin bottom divider -->
+
+      <div class="navbar-left"> <!-- Left group containing logo and primary navigation links -->
+        <a href="#" class="brand-logo" aria-label="BMW Home"> <!-- Clickable logo link returning to top/home -->
+          <!-- ========================================================== -->
+          <!-- [IMAGE PLACEMENT #1: NAVBAR LOGO]                           -->
+          <!-- Replace src="bmw-logo.png" with your actual logo file path -->
+          <!-- ========================================================== -->
+          <img src="/img/logo.svg" alt="BMW Logo" class="logo-img" /> <!-- Renders the BMW roundel logo image -->
+        </a> <!-- Closes brand logo link -->
+
+        <!-- Mobile hamburger toggle using a checkbox (CSS-only responsive menu) -->
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" /> <!-- Hidden checkbox controlling mobile menu state -->
+        <label for="nav-toggle" class="hamburger-btn" aria-label="Toggle navigation menu"> <!-- Visible menu button on smaller screens -->
+          <span class="hamburger-line"></span> <!-- Top bar of hamburger icon -->
+          <span class="hamburger-line"></span> <!-- Middle bar of hamburger icon -->
+          <span class="hamburger-line"></span> <!-- Bottom bar of hamburger icon -->
+        </label> <!-- Closes hamburger label -->
+
+        <nav class="main-nav" aria-label="Primary Navigation"> <!-- Main navigation list -->
+          <ul class="nav-list"> <!-- Unordered list of top-level navigation items -->
+            <li class="nav-item"> <!-- Navigation item: Models -->
+              <a href="#models" class="nav-link"> <!-- Link text and dropdown chevron -->
+                <span>Models</span> <!-- Label text -->
+                <span class="chevron" aria-hidden="true">&#8964;</span> <!-- Downward chevron indicator -->
+              </a> <!-- Closes Models link -->
+            </li> <!-- Closes Models item -->
+
+            <li class="nav-item"> <!-- Navigation item: Build Your Own -->
+              <a href="#build" class="nav-link"> <!-- Link text -->
+                <span>Build Your Own</span> <!-- Label text -->
+              </a> <!-- Closes Build Your Own link -->
+            </li> <!-- Closes Build Your Own item -->
+
+            <li class="nav-item"> <!-- Navigation item: Shopping -->
+              <a href="#shopping" class="nav-link"> <!-- Link text and dropdown chevron -->
+                <span>Shopping</span> <!-- Label text -->
+                <span class="chevron" aria-hidden="true">&#8964;</span> <!-- Downward chevron indicator -->
+              </a> <!-- Closes Shopping link -->
+            </li> <!-- Closes Shopping item -->
+
+            <li class="nav-item"> <!-- Navigation item: Electric -->
+              <a href="#electric" class="nav-link"> <!-- Link text and dropdown chevron -->
+                <span>Electric</span> <!-- Label text -->
+                <span class="chevron" aria-hidden="true">&#8964;</span> <!-- Downward chevron indicator -->
+              </a> <!-- Closes Electric link -->
+            </li> <!-- Closes Electric item -->
+
+            <li class="nav-item"> <!-- Navigation item: Owners -->
+              <a href="#owners" class="nav-link"> <!-- Link text and dropdown chevron -->
+                <span>Owners</span> <!-- Label text -->
+                <span class="chevron" aria-hidden="true">&#8964;</span> <!-- Downward chevron indicator -->
+              </a> <!-- Closes Owners link -->
+            </li> <!-- Closes Owners item -->
+
+            <li class="nav-item"> <!-- Navigation item: About Us -->
+              <a href="#about" class="nav-link"> <!-- Link text and dropdown chevron -->
+                <span>About Us</span> <!-- Label text -->
+                <span class="chevron" aria-hidden="true">&#8964;</span> <!-- Downward chevron indicator -->
+              </a> <!-- Closes About Us link -->
+            </li> <!-- Closes About Us item -->
+          </ul> <!-- Closes nav list -->
+        </nav> <!-- Closes main nav -->
+      </div> <!-- Closes navbar-left -->
+
+      <div class="navbar-right"> <!-- Right utility group: dealer locator, account, and search -->
+        <a href="#dealer" class="utility-link dealer-link" aria-label="Choose your local BMW Center"> <!-- Dealer locator link -->
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"> <!-- Map pin SVG icon -->
+            <path d="M12 21s-6-5.35-6-11a6 6 0 1 1 12 0c0 5.65-6 11-6 11z" /> <!-- Outer pin shape -->
+            <circle cx="12" cy="10" r="2.2" /> <!-- Inner pin circle -->
+          </svg> <!-- Closes pin icon -->
+          <span class="dealer-text">Choose your local BMW Center</span> <!-- Dealer prompt text -->
+        </a> <!-- Closes dealer link -->
+
+        <a href="#account" class="icon-btn" aria-label="My BMW Account"> <!-- User account button/link -->
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"> <!-- User profile SVG icon -->
+            <circle cx="12" cy="8" r="3.5" /> <!-- User head circle -->
+            <path d="M5 19.5c1.5-3.2 4.2-4.5 7-4.5s5.5 1.3 7 4.5" /> <!-- User shoulders arc -->
+          </svg> <!-- Closes user icon -->
+        </a> <!-- Closes account link -->
+
+        <a href="#search" class="icon-btn" aria-label="Search BMW"> <!-- Search button/link -->
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"> <!-- Magnifying glass SVG icon -->
+            <circle cx="11" cy="11" r="6.5" /> <!-- Lens circle -->
+            <line x1="16" y1="16" x2="21" y2="21" /> <!-- Handle line -->
+          </svg> <!-- Closes search icon -->
+        </a> <!-- Closes search link -->
+      </div> <!-- Closes navbar-right -->
+
+    </div> <!-- Closes navbar-container -->
+  </header> <!-- Closes site-header -->
+  <!-- ================= NAVBAR END ================= -->
+
+  <!-- ================= HERO SECTION START ================= -->
+  <main> <!-- Primary content landmark of the page -->
+    <section class="hero-section" aria-label="The Road Home Sales Event"> <!-- Full-width hero banner section -->
+      <div class="hero-overlay"></div> <!-- Dark gradient overlay ensuring text contrast over the photo -->
+
+      <div class="hero-content"> <!-- Centered container holding the left-aligned hero text and CTA buttons -->
+        <div class="hero-text-box"> <!-- Left column text block -->
+          <h1 class="hero-title"> <!-- Main hero display headline -->
+            THE ROAD HOME SALES EVENT<br /> <!-- First line of headline with manual line break -->
+            ENDS SOON. <!-- Second line of headline -->
+          </h1> <!-- Closes hero headline -->
+
+          <p class="hero-subtitle"> <!-- Supporting promotional subtitle -->
+            Hurry in to enjoy 0.9% APR financing on select models through January 4th. <!-- Offer details copy -->
+          </p> <!-- Closes hero subtitle -->
+
+          <div class="hero-actions"> <!-- Container for primary and secondary call-to-action buttons -->
+            <a href="#offer-details" class="btn btn-primary">Offer details</a> <!-- Solid blue CTA button -->
+            <a href="#build-yours" class="btn btn-outline">Build yours</a> <!-- Transparent outlined CTA button -->
+          </div> <!-- Closes hero-actions -->
+        </div> <!-- Closes hero-text-box -->
+      </div> <!-- Closes hero-content -->
+
+      <p class="hero-disclaimer">Some images may be computer generated</p> <!-- Bottom-right legal disclaimer note -->
+    </section> <!-- Closes hero-section -->
+  </main> <!-- Closes main -->
+  <!-- ================= HERO SECTION END ================= -->
+   <!-- ================= OFFERS SECTION START ================= -->
+    <section class="offers-section" id="offers" aria-label="Discover offers around you"> <!-- Light surface section for local vehicle offers -->
+      <div class="offers-container"> <!-- Centered max-width container matching layout alignment -->
+
+        <div class="offers-header"> <!-- Top row holding section heading and right-aligned CTA button -->
+          <h2 class="offers-heading">Discover offers around you.</h2> <!-- Section main heading -->
+          <a href="#all-offers" class="btn-see-all">See all offers</a> <!-- Solid blue CTA button on the top right -->
+        </div> <!-- Closes offers-header -->
+
+        <div class="offers-grid"> <!-- 3-column responsive grid holding the vehicle offer cards -->
+
+          <!-- ================= CARD 1 START ================= -->
+          <article class="offer-card"> <!-- First offer card: 2027 X7 xDrive40i -->
+            <!-- ============================================================ -->
+            <!-- [IMAGE PLACEMENT #3: OFFER CARD 1 IMAGE (X7 xDrive40i)]      -->
+            <!-- Replace src="offer-x7.jpg" with your first offer image path  -->
+            <!-- ============================================================ -->
+            <img src="/img/bmw1.webp" alt="2027 BMW X7 xDrive40i" class="offer-card-img" /> <!-- Full-bleed vertical vehicle image -->
+            <div class="offer-card-scrim"></div> <!-- Dark gradient overlay ensuring white text readability over bottom of image -->
+
+            <div class="offer-card-content"> <!-- Bottom text and CTA container inside card 1 -->
+              <span class="offer-year">2027</span> <!-- Model year badge/label -->
+              <h3 class="offer-model">X7 xDrive40i</h3> <!-- Vehicle model title -->
+              <p class="offer-highlight">Finance at 0.9% APR.</p> <!-- Primary financing/lease highlight -->
+              <p class="offer-terms">For up to 60 months. Plus, loyalty credit up to $2,000 for qualified buyers. Now through January 4th.</p> <!-- Offer eligibility & terms -->
+              <a href="#offer-x7" class="offer-card-btn">Offer details</a> <!-- Full-width outlined button at bottom of card -->
+            </div> <!-- Closes offer-card-content -->
+          </article> <!-- Closes offer-card 1 -->
+          <!-- ================= CARD 1 END ================= -->
+
+          <!-- ================= CARD 2 START ================= -->
+          <article class="offer-card"> <!-- Second offer card: 2027 X1 xDrive28i -->
+            <!-- ============================================================ -->
+            <!-- [IMAGE PLACEMENT #4: OFFER CARD 2 IMAGE (X1 xDrive28i)]      -->
+            <!-- Replace src="offer-x1.jpg" with your second offer image path -->
+            <!-- ============================================================ -->
+            <img src="/img/bmw2.webp" alt="2027 BMW X1 xDrive28i" class="offer-card-img" /> <!-- Full-bleed vertical vehicle image -->
+            <div class="offer-card-scrim"></div> <!-- Dark gradient overlay ensuring white text readability over bottom of image -->
+
+            <div class="offer-card-content"> <!-- Bottom text and CTA container inside card 2 -->
+              <span class="offer-year">2027</span> <!-- Model year badge/label -->
+              <h3 class="offer-model">X1 xDrive28i</h3> <!-- Vehicle model title -->
+              <p class="offer-highlight">Lease for $479/month.</p> <!-- Primary financing/lease highlight -->
+              <p class="offer-terms">39 months with $4,579 due at signing. Plus, loyalty credit up to $1,000 for qualified lessees. Now through January 4th.</p> <!-- Offer eligibility & terms -->
+              <a href="#offer-x1" class="offer-card-btn">Offer details</a> <!-- Full-width outlined button at bottom of card -->
+            </div> <!-- Closes offer-card-content -->
+          </article> <!-- Closes offer-card 2 -->
+          <!-- ================= CARD 2 END ================= -->
+
+          <!-- ================= CARD 3 START ================= -->
+          <article class="offer-card"> <!-- Third offer card: 2026 X3 30 xDrive -->
+            <!-- ============================================================ -->
+            <!-- [IMAGE PLACEMENT #5: OFFER CARD 3 IMAGE (X3 30 xDrive)]      -->
+            <!-- Replace src="offer-x3.jpg" with your third offer image path  -->
+            <!-- ============================================================ -->
+            <img src="/img/bmw3.webp" alt="2026 BMW X3 30 xDrive" class="offer-card-img" /> <!-- Full-bleed vertical vehicle image -->
+            <div class="offer-card-scrim"></div> <!-- Dark gradient overlay ensuring white text readability over bottom of image -->
+
+            <div class="offer-card-content"> <!-- Bottom text and CTA container inside card 3 -->
+              <span class="offer-year">2026</span> <!-- Model year badge/label -->
+              <h3 class="offer-model">X3 30 xDrive</h3> <!-- Vehicle model title -->
+              <p class="offer-highlight">Lease for $549/month.</p> <!-- Primary financing/lease highlight -->
+              <p class="offer-terms">39 months with $5,299 due at signing. Plus, loyalty credit up to $1,000 for qualified lessees. Now through January 4th.</p> <!-- Offer eligibility & terms -->
+              <a href="#offer-x3" class="offer-card-btn">Offer details</a> <!-- Full-width outlined button at bottom of card -->
+            </div> <!-- Closes offer-card-content -->
+          </article> <!-- Closes offer-card 3 -->
+          <!-- ================= CARD 3 END ================= -->
+
+        </div> <!-- Closes offers-grid -->
+      </div> <!-- Closes offers-container -->
+    </section> <!-- Closes offers-section -->
+    <!-- ================= OFFERS SECTION END ================= -->
+     <!-- ================= FEATURE BANNERS SECTION START ================= -->
+    <section class="feature-banners" aria-label="Featured BMW Promotions and Awards"> <!-- Wrapper for the two stacked full-width banners -->
+
+      <!-- ================= BANNER 1 START (330i xDRIVE LEASE) ================= -->
+      <article class="promo-banner promo-banner--lease"> <!-- First full-width promotional banner -->
+        <div class="promo-banner-overlay promo-banner-overlay--lease"></div> <!-- Left-to-right dark gradient overlay for readable white text -->
+
+        <div class="promo-banner-content"> <!-- Centered container aligning left-side banner copy -->
+          <div class="promo-banner-text-box"> <!-- Left column holding headline, description, and CTA -->
+            <h2 class="promo-banner-title"> <!-- Main banner headline -->
+              LEASE THE 2026 BMW 330i xDRIVE<br /> <!-- First line of banner title -->
+              SEDAN. <!-- Second line of banner title -->
+            </h2> <!-- Closes promo-banner-title -->
+
+            <p class="promo-banner-subtitle"> <!-- Lease offer details paragraph -->
+              $449 per month for 24 months with $4,979 due at signing. Plus, loyalty credit up to $1,000 for qualified lessees. Now through January 4th. <!-- Offer terms text -->
+            </p> <!-- Closes promo-banner-subtitle -->
+
+            <div class="promo-banner-actions"> <!-- Action button wrapper -->
+              <a href="#lease-330i" class="btn-banner-primary">Offer details</a> <!-- Solid blue CTA button -->
+            </div> <!-- Closes promo-banner-actions -->
+          </div> <!-- Closes promo-banner-text-box -->
+        </div> <!-- Closes promo-banner-content -->
+      </article> <!-- Closes promo-banner 1 -->
+      <!-- ================= BANNER 1 END ================= -->
+
+      <!-- ================= BANNER 2 START (CONSUMER REPORTS) ================= -->
+      <article class="promo-banner promo-banner--award"> <!-- Second full-width editorial/award banner -->
+        <div class="promo-banner-overlay promo-banner-overlay--award"></div> <!-- Dark left gradient overlay for crisp white text contrast -->
+
+        <div class="promo-banner-content"> <!-- Centered container aligning left-side award copy -->
+          <div class="promo-banner-text-box promo-banner-text-box--wide"> <!-- Left column holding award headline, note, and CTA -->
+            <h2 class="promo-banner-title"> <!-- Main award headline -->
+              BMW is Consumer Reports&#8217; Best<br /> <!-- First line of award title -->
+              Luxury Brand for 4 years in a row. <!-- Second line of award title -->
+            </h2> <!-- Closes promo-banner-title -->
+
+            <p class="promo-banner-subtitle"> <!-- Disclaimer/note below award headline -->
+              Consumer Reports does not endorse products or service. <!-- Supporting note text -->
+            </p> <!-- Closes promo-banner-subtitle -->
+
+            <div class="promo-banner-actions"> <!-- Action button wrapper -->
+              <a href="#consumer-reports" class="btn-banner-primary">Learn more</a> <!-- Solid blue CTA button -->
+            </div> <!-- Closes promo-banner-actions -->
+          </div> <!-- Closes promo-banner-text-box -->
+        </div> <!-- Closes promo-banner-content -->
+      </article> <!-- Closes promo-banner 2 -->
+      <!-- ================= BANNER 2 END ================= -->
+
+    </section> <!-- Closes feature-banners -->
+    <!-- ================= FEATURE BANNERS SECTION END ================= -->
+
+    <!-- ================= MODEL & LOYALTY BANNERS START ================= -->
+    <section class="showcase-banners" aria-label="BMW iX3 and Loyalty Offer"> <!-- Wrapper for the two stacked full-width showcase banners -->
+
+      <!-- ================= BANNER 3 START (THE iX3) ================= -->
+      <article class="showcase-banner showcase-banner--ix3"> <!-- First showcase banner: THE iX3 -->
+        <div class="showcase-overlay showcase-overlay--ix3"></div> <!-- Subtle left-side scrim ensuring white text contrast against sky background -->
+
+        <div class="showcase-content"> <!-- Centered max-width container aligning left-side typography and buttons -->
+          <div class="showcase-text-box"> <!-- Left column holding eyebrow, large model display title, subtitle, and two CTAs -->
+            <span class="showcase-eyebrow">THE</span> <!-- Small spaced uppercase eyebrow label above iX3 -->
+            <h2 class="showcase-display-title">iX3</h2> <!-- Extra-large display title for the iX3 model -->
+
+            <p class="showcase-subtitle"> <!-- Supporting award description paragraph -->
+              The 2026 World Car of the Year and<br /> <!-- First line of award description -->
+              World Electric Vehicle. <!-- Second line of award description -->
+            </p> <!-- Closes showcase-subtitle -->
+
+            <div class="showcase-actions"> <!-- Dual CTA button container -->
+              <a href="#ix3-learn-more" class="btn-showcase btn-showcase--primary">Learn more</a> <!-- Solid blue primary CTA button -->
+              <a href="#ix3-build" class="btn-showcase btn-showcase--outline">Build yours</a> <!-- Transparent outlined secondary CTA button -->
+            </div> <!-- Closes showcase-actions -->
+          </div> <!-- Closes showcase-text-box -->
+        </div> <!-- Closes showcase-content -->
+      </article> <!-- Closes showcase-banner 1 (iX3) -->
+      <!-- ================= BANNER 3 END ================= -->
+
+      <!-- ================= BANNER 4 START (BMW LOYALTY OFFER) ================= -->
+      <article class="showcase-banner showcase-banner--loyalty"> <!-- Second showcase banner: BMW loyalty offer -->
+        <div class="showcase-overlay showcase-overlay--loyalty"></div> <!-- Dark left gradient overlay matching dark wall/car left edge -->
+
+        <div class="showcase-content"> <!-- Centered max-width container aligning left-side loyalty copy -->
+          <div class="showcase-text-box"> <!-- Left column holding loyalty headline, subtext, and button -->
+            <h2 class="showcase-heading">BMW loyalty offer.</h2> <!-- Main loyalty offer headline -->
+
+            <p class="showcase-subtitle showcase-subtitle--compact"> <!-- Supporting loyalty tagline -->
+              Rewarding drivers like you. <!-- Loyalty subtitle text -->
+            </p> <!-- Closes showcase-subtitle -->
+
+            <div class="showcase-actions"> <!-- Single CTA button container -->
+              <a href="#loyalty-details" class="btn-showcase btn-showcase--primary">Offer details</a> <!-- Solid blue CTA button -->
+            </div> <!-- Closes showcase-actions -->
+          </div> <!-- Closes showcase-text-box -->
+        </div> <!-- Closes showcase-content -->
+      </article> <!-- Closes showcase-banner 2 (Loyalty) -->
+      <!-- ================= BANNER 4 END ================= -->
+
+    </section> <!-- Closes showcase-banners -->
+    <!-- ================= MODEL & LOYALTY BANNERS END ================= -->
+
+    <!-- ================= SHOPPING TOOLS & FINANCIAL SERVICES START ================= -->
+    <section class="find-bmw-section" aria-label="Ready to find your next BMW"> <!-- White section with 4-column shopping links -->
+      <div class="find-bmw-container"> <!-- Centered max-width container matching previous sections -->
+
+        <div class="find-bmw-header"> <!-- Centered heading and subtitle block -->
+          <h2 class="find-bmw-heading">Ready to find your next BMW?</h2> <!-- Main section heading -->
+          <p class="find-bmw-subtitle">Explore all BMW has to offer and get behind the wheel today.</p> <!-- Supporting subtitle -->
+        </div> <!-- Closes find-bmw-header -->
+
+        <div class="find-bmw-grid"> <!-- 4-column responsive grid for quick-action items -->
+
+          <article class="find-bmw-item"> <!-- Item 1: Design your vehicle -->
+            <div class="find-bmw-icon" aria-hidden="true"> <!-- Icon wrapper -->
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <!-- Wheel & wrench SVG icon -->
+                <circle cx="20" cy="24" r="11" /> <!-- Outer wheel rim -->
+                <circle cx="20" cy="24" r="3" /> <!-- Wheel hub -->
+                <line x1="20" y1="13" x2="20" y2="21" /> <!-- Top spoke -->
+                <line x1="20" y1="27" x2="20" y2="35" /> <!-- Bottom spoke -->
+                <line x1="10" y1="20" x2="17" y2="23" /> <!-- Left spoke -->
+                <line x1="23" y1="25" x2="30" y2="28" /> <!-- Right spoke -->
+                <path d="M35 10a5 5 0 0 0-5 5c0 1.4.6 2.7 1.6 3.6L31 35a2 2 0 0 0 4 0l-.6-16.4c1-.9 1.6-2.2 1.6-3.6a5 5 0 0 0-1-3" /> <!-- Wrench handle and head -->
+              </svg> <!-- Closes wheel & wrench SVG -->
+            </div> <!-- Closes find-bmw-icon -->
+            <h3 class="find-bmw-item-title">Design your vehicle.</h3> <!-- Item 1 heading -->
+            <a href="#build-your-own" class="text-chevron-link">Build your own <span aria-hidden="true">&gt;</span></a> <!-- Item 1 action link with chevron -->
+          </article> <!-- Closes find-bmw-item 1 -->
+
+          <article class="find-bmw-item"> <!-- Item 2: Shop new vehicles -->
+            <div class="find-bmw-icon" aria-hidden="true"> <!-- Icon wrapper -->
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <!-- Car front SVG icon -->
+                <path d="M10 26l3-9a3 3 0 0 1 2.8-2h16.4a3 3 0 0 1 2.8 2l3 9" /> <!-- Roof and windshield outline -->
+                <rect x="8" y="26" width="32" height="9" rx="2" /> <!-- Car bumper and body -->
+                <line x1="12" y1="35" x2="12" y2="39" /> <!-- Left tire -->
+                <line x1="36" y1="35" x2="36" y2="39" /> <!-- Right tire -->
+                <rect x="20" y="29" width="3.5" height="3.5" rx="1" /> <!-- Left kidney grille -->
+                <rect x="24.5" y="29" width="3.5" height="3.5" rx="1" /> <!-- Right kidney grille -->
+                <circle cx="13" cy="30.5" r="1.2" /> <!-- Left headlight -->
+                <circle cx="35" cy="30.5" r="1.2" /> <!-- Right headlight -->
+              </svg> <!-- Closes car front SVG -->
+            </div> <!-- Closes find-bmw-icon -->
+            <h3 class="find-bmw-item-title">Shop new vehicles.</h3> <!-- Item 2 heading -->
+            <a href="#shop-new" class="text-chevron-link">Browse inventory <span aria-hidden="true">&gt;</span></a> <!-- Item 2 action link with chevron -->
+          </article> <!-- Closes find-bmw-item 2 -->
+
+          <article class="find-bmw-item"> <!-- Item 3: Explore special offers -->
+            <div class="find-bmw-icon" aria-hidden="true"> <!-- Icon wrapper -->
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <!-- Offer tag / speech bubble SVG icon -->
+                <path d="M10 14h28v18H18l-8 6V14z" /> <!-- Rectangular bubble outline -->
+                <line x1="18" y1="20" x2="30" y2="20" /> <!-- Top line inside bubble -->
+                <line x1="18" y1="26" x2="26" y2="26" /> <!-- Bottom line inside bubble -->
+              </svg> <!-- Closes offer bubble SVG -->
+            </div> <!-- Closes find-bmw-icon -->
+            <h3 class="find-bmw-item-title">Explore special offers.</h3> <!-- Item 3 heading -->
+            <a href="#special-offers" class="text-chevron-link">Learn more <span aria-hidden="true">&gt;</span></a> <!-- Item 3 action link with chevron -->
+          </article> <!-- Closes find-bmw-item 3 -->
+
+          <article class="find-bmw-item"> <!-- Item 4: Shop pre-owned vehicles -->
+            <div class="find-bmw-icon" aria-hidden="true"> <!-- Icon wrapper -->
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <!-- Pre-owned screen & car SVG icon -->
+                <rect x="8" y="13" width="32" height="22" rx="2" /> <!-- Browser/window frame -->
+                <line x1="8" y1="19" x2="40" y2="19" /> <!-- Window top bar -->
+                <path d="M16 30l2-5h12l2 5" /> <!-- Small car body inside screen -->
+                <line x1="15" y1="30" x2="33" y2="30" /> <!-- Car baseline -->
+                <circle cx="19" cy="30" r="1.5" /> <!-- Left wheel -->
+                <circle cx="29" cy="30" r="1.5" /> <!-- Right wheel -->
+              </svg> <!-- Closes pre-owned SVG -->
+            </div> <!-- Closes find-bmw-icon -->
+            <h3 class="find-bmw-item-title">Shop pre-owned vehicles.</h3> <!-- Item 4 heading -->
+            <a href="#pre-owned" class="text-chevron-link">Browse inventory <span aria-hidden="true">&gt;</span></a> <!-- Item 4 action link with chevron -->
+          </article> <!-- Closes find-bmw-item 4 -->
+
+        </div> <!-- Closes find-bmw-grid -->
+      </div> <!-- Closes find-bmw-container -->
+    </section> <!-- Closes find-bmw-section -->
+
+    <!-- ================= BMW FINANCIAL SERVICES SPLIT SECTION START ================= -->
+    <section class="financial-section" aria-label="BMW Financial Services"> <!-- Two-column editorial split section -->
+      <div class="financial-container"> <!-- Centered container aligning photo and copy -->
+
+        <div class="financial-media"> <!-- Left column holding your lifestyle photo -->
+          <!-- ===================================================================== -->
+          <!-- [IMAGE PLACEMENT #10: BMW FINANCIAL SERVICES IMAGE]                   -->
+          <!-- Replace src="financial-services.jpg" with your actual image file path -->
+          <!-- ===================================================================== -->
+          <img src="/img/bmw8.webp" alt="Couple walking toward an open BMW SUV trunk" class="financial-img" /> <!-- Renders the couple & BMW SUV image -->
+        </div> <!-- Closes financial-media -->
+
+        <div class="financial-content"> <!-- Right column holding headline, description, and Learn more link -->
+          <h2 class="financial-heading"> <!-- Two-line editorial heading -->
+            All in. Simply smart.<br /> <!-- First line of heading -->
+            BMW Financial Services. <!-- Second line of heading -->
+          </h2> <!-- Closes financial-heading -->
+
+          <p class="financial-text"> <!-- Supporting description paragraph -->
+            Explore incredible financing options, flexible lease deals, comprehensive protection and insurance plans, and special offers for special drivers. BMW Financial Services provide comfort, confidence, and a stress-free route to your next Ultimate Driving Machine. <!-- Financial services copy -->
+          </p> <!-- Closes financial-text -->
+
+          <a href="#financial-services" class="text-chevron-link">Learn more <span aria-hidden="true">&gt;</span></a> <!-- Inline link with chevron arrow -->
+        </div> <!-- Closes financial-content -->
+
+      </div> <!-- Closes financial-container -->
+    </section> <!-- Closes financial-section -->
+    <!-- ================= SHOPPING TOOLS & FINANCIAL SERVICES END ================= -->
+
+    <!-- ================= FOOTER SECTION START ================= -->
+  <footer class="site-footer" aria-label="BMW USA Footer"> <!-- Main site footer landmark -->
+    <div class="footer-container"> <!-- Centered max-width wrapper aligning all footer rows -->
+
+      <!-- ================= SERIES BAR START ================= -->
+      <div class="footer-series-bar" aria-label="Select a Series"> <!-- Top row with "Select a Series" label and model codes -->
+        <span class="footer-series-label">Select a Series</span> <!-- Left label text -->
+        <ul class="footer-series-list"> <!-- Horizontal list of BMW series and models -->
+          <li><a href="#series-x1" class="footer-series-link">X1</a></li> <!-- Series link: X1 -->
+          <li><a href="#series-x2" class="footer-series-link">X2</a></li> <!-- Series link: X2 -->
+          <li><a href="#series-x3" class="footer-series-link">X3</a></li> <!-- Series link: X3 -->
+          <li><a href="#series-x5" class="footer-series-link">X5</a></li> <!-- Series link: X5 -->
+          <li><a href="#series-x6" class="footer-series-link">X6</a></li> <!-- Series link: X6 -->
+          <li><a href="#series-x7" class="footer-series-link">X7</a></li> <!-- Series link: X7 -->
+          <li><a href="#series-2" class="footer-series-link">2</a></li> <!-- Series link: 2 -->
+          <li><a href="#series-3" class="footer-series-link">3</a></li> <!-- Series link: 3 -->
+          <li><a href="#series-4" class="footer-series-link">4</a></li> <!-- Series link: 4 -->
+          <li><a href="#series-5" class="footer-series-link">5</a></li> <!-- Series link: 5 -->
+          <li><a href="#series-7" class="footer-series-link">7</a></li> <!-- Series link: 7 -->
+          <li><a href="#series-i3" class="footer-series-link">i3</a></li> <!-- Series link: i3 -->
+          <li><a href="#series-i5" class="footer-series-link">i5</a></li> <!-- Series link: i5 -->
+          <li><a href="#series-i7" class="footer-series-link">i7</a></li> <!-- Series link: i7 -->
+          <li><a href="#series-ix3" class="footer-series-link">iX3</a></li> <!-- Series link: iX3 -->
+          <li><a href="#series-ix4" class="footer-series-link">iX4</a></li> <!-- Series link: iX4 -->
+          <li><a href="#series-ix5" class="footer-series-link">iX5</a></li> <!-- Series link: iX5 -->
+          <li><a href="#series-xm" class="footer-series-link">XM</a></li> <!-- Series link: XM -->
+          <li><a href="#series-m" class="footer-series-link">BMW M</a></li> <!-- Series link: BMW M -->
+        </ul> <!-- Closes footer-series-list -->
+      </div> <!-- Closes footer-series-bar -->
+      <!-- ================= SERIES BAR END ================= -->
+
+      <!-- ================= 4-COLUMN SITEMAP START ================= -->
+      <div class="footer-columns"> <!-- 4-column grid for main footer link categories -->
+
+        <div class="footer-col"> <!-- Column 1: The BMW Difference -->
+          <h2 class="footer-col-heading">The BMW Difference</h2> <!-- Column 1 heading -->
+          <ul class="footer-col-list"> <!-- List of links under Column 1 -->
+            <li><a href="#my-bmw-app" class="footer-col-link">My BMW App</a></li> <!-- Link: My BMW App -->
+            <li><a href="#bmw-individual" class="footer-col-link">BMW Individual</a></li> <!-- Link: BMW Individual -->
+            <li><a href="#bmw-all-electric" class="footer-col-link">BMW All-Electric</a></li> <!-- Link: BMW All-Electric -->
+            <li><a href="#plug-in-hybrid" class="footer-col-link">Plug-in Hybrid Electric</a></li> <!-- Link: Plug-in Hybrid Electric -->
+            <li><a href="#connecteddrive" class="footer-col-link">BMW ConnectedDrive</a></li> <!-- Link: BMW ConnectedDrive -->
+            <li><a href="#remote-software-upgrades" class="footer-col-link">Remote Software Upgrades</a></li> <!-- Link: Remote Software Upgrades -->
+            <li><a href="#driver-assistance" class="footer-col-link">BMW Driver Assistance</a></li> <!-- Link: BMW Driver Assistance -->
+            <li><a href="#heart-of-joy" class="footer-col-link">BMW Heart of Joy</a></li> <!-- Link: BMW Heart of Joy -->
+            <li><a href="#symbiotic-drive" class="footer-col-link">BMW Symbiotic Drive</a></li> <!-- Link: BMW Symbiotic Drive -->
+          </ul> <!-- Closes Column 1 list -->
+        </div> <!-- Closes Column 1 -->
+
+        <div class="footer-col"> <!-- Column 2: Experience & Partnerships -->
+          <h2 class="footer-col-heading">Experience &amp; Partnerships</h2> <!-- Column 2 heading -->
+          <ul class="footer-col-list"> <!-- List of links under Column 2 -->
+            <li><a href="#performance-driving-school" class="footer-col-link">Performance Driving School</a></li> <!-- Link: Performance Driving School -->
+            <li><a href="#ultimate-driving-experience" class="footer-col-link">Ultimate Driving Experience</a></li> <!-- Link: Ultimate Driving Experience -->
+            <li><a href="#performance-center-delivery" class="footer-col-link">Performance Center Delivery</a></li> <!-- Link: Performance Center Delivery -->
+            <li><a href="#m-track-days" class="footer-col-link">M Track Days</a></li> <!-- Link: M Track Days -->
+            <li><a href="#bmw-m-motorsport" class="footer-col-link">BMW M Motorsport</a></li> <!-- Link: BMW M Motorsport -->
+            <li><a href="#bmw-championship" class="footer-col-link">BMW Championship</a></li> <!-- Link: BMW Championship -->
+            <li><a href="#monticello-motor-club" class="footer-col-link">Monticello Motor Club</a></li> <!-- Link: Monticello Motor Club -->
+            <li><a href="#bmw-motorcycles" class="footer-col-link">BMW Motorcycles</a></li> <!-- Link: BMW Motorcycles -->
+          </ul> <!-- Closes Column 2 list -->
+        </div> <!-- Closes Column 2 -->
+
+        <div class="footer-col"> <!-- Column 3: Online Shopping Tools -->
+          <h2 class="footer-col-heading">Online Shopping Tools</h2> <!-- Column 3 heading -->
+          <ul class="footer-col-list"> <!-- List of links under Column 3 -->
+            <li><a href="#parts-accessories" class="footer-col-link">Shop BMW Parts &amp; Accessories</a></li> <!-- Link: Shop BMW Parts & Accessories -->
+            <li><a href="#shop-new-inventory" class="footer-col-link">Shop New Inventory</a></li> <!-- Link: Shop New Inventory -->
+            <li><a href="#shop-pre-owned" class="footer-col-link">Shop Pre-Owned Inventory</a></li> <!-- Link: Shop Pre-Owned Inventory -->
+            <li><a href="#build-your-own" class="footer-col-link">Build Your Own</a></li> <!-- Link: Build Your Own -->
+            <li><a href="#shop-online" class="footer-col-link">Shop Online</a></li> <!-- Link: Shop Online -->
+            <li><a href="#lease-financing-offers" class="footer-col-link">Lease &amp; Financing Offers</a></li> <!-- Link: Lease & Financing Offers -->
+            <li><a href="#estimate-payment" class="footer-col-link">Estimate Payment</a></li> <!-- Link: Estimate Payment -->
+            <li><a href="#request-test-drive" class="footer-col-link">Request a Test Drive</a></li> <!-- Link: Request a Test Drive -->
+            <li><a href="#contact-bmw-center" class="footer-col-link">Contact a BMW Center</a></li> <!-- Link: Contact a BMW Center -->
+            <li><a href="#find-bmw-center" class="footer-col-link">Find a BMW Center</a></li> <!-- Link: Find a BMW Center -->
+            <li><a href="#subscribe-updates" class="footer-col-link">Subscribe to Updates</a></li> <!-- Link: Subscribe to Updates -->
+            <li><a href="#protection-products" class="footer-col-link">Protection Products</a></li> <!-- Link: Protection Products -->
+          </ul> <!-- Closes Column 3 list -->
+        </div> <!-- Closes Column 3 -->
+
+        <div class="footer-col"> <!-- Column 4: Finance & Incentives -->
+          <h2 class="footer-col-heading">Finance &amp; Incentives</h2> <!-- Column 4 heading -->
+          <ul class="footer-col-list"> <!-- List of links under Column 4 -->
+            <li><a href="#apply-financing" class="footer-col-link">Apply for Financing</a></li> <!-- Link: Apply for Financing -->
+            <li><a href="#bmw-financial-services" class="footer-col-link">BMW Financial Services</a></li> <!-- Link: BMW Financial Services -->
+            <li><a href="#auto-insurance-quotes" class="footer-col-link">Get Auto Insurance Quotes</a></li> <!-- Link: Get Auto Insurance Quotes -->
+            <li><a href="#manage-account" class="footer-col-link">Manage Your BMW Financial Services Account</a></li> <!-- Link: Manage Your BMW Financial Services Account -->
+            <li><a href="#military-program" class="footer-col-link">BMW Military Program</a></li> <!-- Link: BMW Military Program -->
+            <li><a href="#corporate-fleet" class="footer-col-link">BMW Corporate Fleet Program</a></li> <!-- Link: BMW Corporate Fleet Program -->
+            <li><a href="#corporate-sales" class="footer-col-link">BMW Corporate Sales Program</a></li> <!-- Link: BMW Corporate Sales Program -->
+            <li><a href="#college-graduate" class="footer-col-link">BMW College Graduate Program</a></li> <!-- Link: BMW College Graduate Program -->
+            <li><a href="#mobility-program" class="footer-col-link">BMW Mobility Program</a></li> <!-- Link: BMW Mobility Program -->
+          </ul> <!-- Closes Column 4 list -->
+        </div> <!-- Closes Column 4 -->
+
+      </div> <!-- Closes footer-columns -->
+      <!-- ================= 4-COLUMN SITEMAP END ================= -->
+
+      <!-- ================= SOCIAL & OPTIONAL IMAGE SLOT START ================= -->
+      <div class="footer-social-row"> <!-- Row holding social icons (and optional footer image) -->
+        <div class="footer-socials" aria-label="Social Media Links"> <!-- Horizontal row of social links -->
+          <a href="#facebook" class="footer-social-link" aria-label="Facebook"> <!-- Facebook icon link -->
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <!-- Facebook glyph SVG -->
+              <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.2v3.2h2.8V21h3.5z" /> <!-- Facebook path -->
+            </svg> <!-- Closes Facebook SVG -->
+          </a> <!-- Closes Facebook link -->
+
+          <a href="#x-twitter" class="footer-social-link" aria-label="X"> <!-- X (formerly Twitter) icon link -->
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <!-- X glyph SVG -->
+              <path d="M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.4L2 3h6.4l4.4 5.9L17.7 3zm-1.1 16.1h1.7L7.5 4.8H5.7l10.9 14.3z" /> <!-- X path -->
+            </svg> <!-- Closes X SVG -->
+          </a> <!-- Closes X link -->
+
+          <a href="#youtube" class="footer-social-link" aria-label="YouTube"> <!-- YouTube icon link -->
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <!-- YouTube play icon SVG -->
+              <path d="M21.6 7.2a2.9 2.9 0 0 0-2-2.1C17.8 4.6 12 4.6 12 4.6s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2.1A30.4 30.4 0 0 0 2 12a30.4 30.4 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2.1c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2.1A30.4 30.4 0 0 0 22 12a30.4 30.4 0 0 0-.4-4.8zM10 15.1V8.9l5.4 3.1-5.4 3.1z" /> <!-- YouTube path -->
+            </svg> <!-- Closes YouTube SVG -->
+          </a> <!-- Closes YouTube link -->
+
+          <a href="#instagram" class="footer-social-link" aria-label="Instagram"> <!-- Instagram icon link -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"> <!-- Instagram camera outline SVG -->
+              <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" /> <!-- Outer square frame -->
+              <circle cx="12" cy="12" r="3.8" /> <!-- Center lens circle -->
+              <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /> <!-- Top-right flash dot -->
+            </svg> <!-- Closes Instagram SVG -->
+          </a> <!-- Closes Instagram link -->
+        </div> <!-- Closes footer-socials -->
+
+        <!-- ================================================================ -->
+        <!-- [IMAGE PLACEMENT #11: OPTIONAL FOOTER IMAGE / BADGE]             -->
+        <!-- If you have an image for this section, replace src="footer-img.png" -->
+        <!-- and remove the hidden/display:none if you want it visible.        -->
+        <!-- ================================================================ -->
+        <img src="footer-img.png" alt="BMW Footer Graphic" class="footer-optional-img" /> <!-- Optional footer image element -->
+      </div> <!-- Closes footer-social-row -->
+      <!-- ================= SOCIAL & OPTIONAL IMAGE SLOT END ================= -->
+
+      <!-- ================= LEGAL & COPYRIGHT START ================= -->
+      <div class="footer-bottom"> <!-- Bottom legal navigation and copyright container -->
+        <div class="footer-legal-row"> <!-- First row of legal links -->
+          <a href="#privacy-policy" class="footer-legal-link">Privacy Policy</a> <!-- Legal link: Privacy Policy -->
+          <a href="#terms" class="footer-legal-link">Terms</a> <!-- Legal link: Terms -->
+          <a href="#do-not-sell" class="footer-legal-link footer-legal-link--external">Do Not Sell or Share My Personal Information <span aria-hidden="true">&#8599;</span></a> <!-- External link with arrow -->
+          <a href="#manage-cookies" class="footer-legal-link footer-legal-link--external">Manage Cookies <span aria-hidden="true">&#8599;</span></a> <!-- External link with arrow -->
+          <a href="#safety-recalls" class="footer-legal-link">Safety and Emission Recalls</a> <!-- Legal link: Safety and Emission Recalls -->
+          <a href="#fraud-warning" class="footer-legal-link">Fraud Warning</a> <!-- Legal link: Fraud Warning -->
+          <a href="#accessibility" class="footer-legal-link">BMW Accessibility Statement</a> <!-- Legal link: BMW Accessibility Statement -->
+          <a href="#press-room" class="footer-legal-link">BMW Press Room</a> <!-- Legal link: BMW Press Room -->
+          <a href="#site-map" class="footer-legal-link">Site Map</a> <!-- Legal link: Site Map -->
+        </div> <!-- Closes first legal row -->
+
+        <div class="footer-legal-row footer-legal-row--secondary"> <!-- Second row of legal and utility links -->
+          <a href="#careers" class="footer-legal-link">Careers</a> <!-- Legal link: Careers -->
+          <a href="#contact-us" class="footer-legal-link">Contact Us</a> <!-- Legal link: Contact Us -->
+          <a href="#bmw-bank" class="footer-legal-link">BMW Bank</a> <!-- Legal link: BMW Bank -->
+          <a href="#faq" class="footer-legal-link">FAQ</a> <!-- Legal link: FAQ -->
+          <a href="#california-scope" class="footer-legal-link">California Scope 1&amp;2 report</a> <!-- Legal link: California Scope 1&2 report -->
+          <a href="#disconnect-remote" class="footer-legal-link">DISCONNECT REMOTE VEHICLE ACCESS</a> <!-- Uppercase link: DISCONNECT REMOTE VEHICLE ACCESS -->
+        </div> <!-- Closes second legal row -->
+
+        <p class="footer-copyright"> <!-- Copyright statement -->
+          &#169; 2026 BMW of North America, LLC. The BMW name, BMW logo, model names, and other trademarks are trademarks of BMW AG. <!-- Copyright and trademark line -->
+        </p> <!-- Closes footer-copyright -->
+      </div> <!-- Closes footer-bottom -->
+      <!-- ================= LEGAL & COPYRIGHT END ================= -->
+
+    </div> <!-- Closes footer-container -->
+  </footer> <!-- Closes site-footer -->
+  <!-- ================= FOOTER SECTION END ================= -->
+
+</body> <!-- Closes body -->
+</html> <!-- Closes html document -->

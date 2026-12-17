@@ -1,0 +1,1508 @@
+/* ================= RESET & BASE STYLES ================= */
+*, /* Targets every element on the page */
+*::before, /* Targets every pseudo-element ::before */
+*::after {
+  /* Targets every pseudo-element ::after */
+  box-sizing: border-box; /* Includes padding and border inside width/height calculations */
+  margin: 0; /* Removes default browser margins */
+  padding: 0; /* Removes default browser padding */
+} /* Closes universal reset */
+
+html {
+  /* Root HTML element */
+  font-size: 16px; /* Sets base font size for rem scaling */
+  scroll-behavior: smooth; /* Enables smooth scrolling for anchor links */
+} /* Closes html rule */
+
+body {
+  /* Main body styling */
+  font-family:
+    "Helvetica Neue", Helvetica, Arial, sans-serif; /* Clean sans-serif stack matching BMW's modern look */
+  background-color: #0b0d10; /* Dark fallback background behind/around the hero */
+  color: #ffffff; /* Default white text color */
+  line-height: 1.5; /* Comfortable default line spacing */
+  overflow-x: hidden; /* Prevents horizontal overflow on small screens */
+} /* Closes body rule */
+
+a {
+  /* Default link styling */
+  color: inherit; /* Inherits text color from parent */
+  text-decoration: none; /* Removes underlines by default */
+} /* Closes anchor rule */
+
+ul {
+  /* Default list styling */
+  list-style: none; /* Removes bullet points from lists */
+} /* Closes list rule */
+
+/* ================= NAVBAR STYLES ================= */
+.site-header {
+  /* Top header bar */
+  position: absolute; /* Floats transparently over the top of the hero image */
+  top: 0; /* Aligns to top edge of viewport */
+  left: 0; /* Aligns to left edge of viewport */
+  width: 100%; /* Spans full viewport width */
+  z-index: 100; /* Keeps navbar above hero background and overlay */
+  padding: 0 40px; /* Horizontal breathing room on desktop */
+} /* Closes site-header */
+
+.navbar-container {
+  /* Inner flex wrapper with thin bottom border */
+  max-width: 1440px; /* Caps max width on ultra-wide screens */
+  margin: 0 auto; /* Centers navbar container horizontally */
+  min-height: 84px; /* Sets navbar height similar to BMW's header */
+  display: flex; /* Arranges left nav group and right utility group side by side */
+  align-items: center; /* Vertically centers all items */
+  justify-content: space-between; /* Pushes left group and right group to opposite ends */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35); /* Subtle thin white divider line under nav */
+  gap: 20px; /* Minimum spacing between left and right groups */
+} /* Closes navbar-container */
+
+.navbar-left {
+  /* Left side container (logo + nav links) */
+  display: flex; /* Aligns logo and navigation links horizontally */
+  align-items: center; /* Vertically centers logo and links */
+  gap: 36px; /* Space between logo and navigation list */
+} /* Closes navbar-left */
+
+.brand-logo {
+  /* Logo anchor wrapper */
+  display: inline-flex; /* Keeps image tightly wrapped */
+  align-items: center; /* Centers image vertically */
+  flex-shrink: 0; /* Prevents logo from squishing on narrow screens */
+} /* Closes brand-logo */
+
+.logo-img {
+  /* BMW roundel image sizing */
+  width: 52px; /* Width matching screenshot proportion */
+  height: 52px; /* Equal height for circular roundel */
+  object-fit: contain; /* Keeps entire logo visible without cropping */
+  display: block; /* Removes inline baseline gap */
+} /* Closes logo-img */
+
+.nav-list {
+  /* Horizontal navigation links container */
+  display: flex; /* Lays out nav items in a row */
+  align-items: center; /* Vertically aligns items */
+  gap: 26px; /* Spacing between each nav link */
+} /* Closes nav-list */
+
+.nav-link {
+  /* Individual top-level nav link */
+  display: inline-flex; /* Aligns text and chevron inline */
+  align-items: center; /* Vertically centers label and chevron */
+  gap: 6px; /* Small gap between text and chevron */
+  font-size: 0.92rem; /* Crisp ~14.7px nav text */
+  font-weight: 500; /* Medium weight for legibility over photos */
+  color: rgba(255, 255, 255, 0.95); /* Near-pure white text */
+  padding: 8px 0; /* Vertical hit area for easier clicking */
+  white-space: nowrap; /* Prevents two-word nav links from wrapping awkwardly */
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease; /* Smooth hover transition */
+} /* Closes nav-link */
+
+.nav-link:hover, /* Hover state for nav links */
+.nav-link:focus-visible {
+  /* Keyboard focus state for accessibility */
+  color: #ffffff; /* Brightens text on hover/focus */
+  opacity: 0.78; /* Subtle dimming feedback */
+} /* Closes hover/focus state */
+
+.chevron {
+  /* Dropdown arrow symbol */
+  font-size: 0.85rem; /* Slightly smaller than link text */
+  line-height: 1; /* Tight line height so it doesn't shift baseline */
+  transform: translateY(-1px); /* Optical alignment with text */
+} /* Closes chevron */
+
+.navbar-right {
+  /* Right side utility icons & dealer link */
+  display: flex; /* Aligns dealer link, account icon, and search icon horizontally */
+  align-items: center; /* Vertically centers utility items */
+  gap: 22px; /* Spacing between utility items */
+  flex-shrink: 0; /* Prevents utility icons from shrinking */
+} /* Closes navbar-right */
+
+.utility-link {
+  /* Dealer locator link styling */
+  display: inline-flex; /* Aligns map pin icon and text */
+  align-items: center; /* Vertically centers icon and text */
+  gap: 7px; /* Space between icon and text */
+  font-size: 0.84rem; /* Slightly smaller utility text */
+  font-weight: 400; /* Regular weight */
+  color: rgba(255, 255, 255, 0.92); /* Crisp light text */
+  white-space: nowrap; /* Keeps dealer prompt on one line */
+  transition: opacity 0.2s ease; /* Smooth hover fade */
+} /* Closes utility-link */
+
+.utility-link:hover, /* Hover state for dealer link */
+.utility-link:focus-visible {
+  /* Keyboard focus state */
+  opacity: 0.75; /* Subtle hover feedback */
+} /* Closes utility-link hover */
+
+.icon-btn {
+  /* Icon-only links (account & search) */
+  display: inline-flex; /* Centers SVG inside link */
+  align-items: center; /* Vertical centering */
+  justify-content: center; /* Horizontal centering */
+  width: 28px; /* Touch-friendly width */
+  height: 28px; /* Touch-friendly height */
+  color: #ffffff; /* White stroke color for SVG icons */
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease; /* Smooth hover transition */
+} /* Closes icon-btn */
+
+.icon-btn:hover, /* Hover state for icon buttons */
+.icon-btn:focus-visible {
+  /* Keyboard focus state */
+  opacity: 0.75; /* Subtle fade */
+  transform: scale(1.05); /* Slight scale feedback */
+} /* Closes icon-btn hover */
+
+.icon-svg {
+  /* Shared SVG icon dimensions */
+  width: 20px; /* Icon width */
+  height: 20px; /* Icon height */
+  flex-shrink: 0; /* Prevents SVG distortion */
+} /* Closes icon-svg */
+
+.nav-toggle {
+  /* Hidden checkbox input on desktop */
+  display: none; /* Hidden from view; toggled via label */
+} /* Closes nav-toggle */
+
+.hamburger-btn {
+  /* Hamburger menu button (hidden on desktop) */
+  display: none; /* Only shown on tablet/mobile breakpoints */
+  flex-direction: column; /* Stacks three lines vertically */
+  justify-content: center; /* Centers lines vertically */
+  gap: 5px; /* Space between hamburger lines */
+  width: 36px; /* Button width */
+  height: 36px; /* Button height */
+  cursor: pointer; /* Pointer cursor on hover */
+} /* Closes hamburger-btn */
+
+.hamburger-line {
+  /* Individual bar inside hamburger icon */
+  width: 22px; /* Bar width */
+  height: 2px; /* Bar thickness */
+  background-color: #ffffff; /* White bar color */
+  border-radius: 2px; /* Slightly rounded edges */
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease; /* Smooth animation */
+} /* Closes hamburger-line */
+
+/* ================= HERO SECTION STYLES ================= */
+.hero-section {
+  /* Full-bleed hero banner container */
+  position: relative; /* Establishes positioning context for overlay and disclaimer */
+  width: 100%; /* Full viewport width */
+  min-height: 620px; /* Minimum hero height on desktop */
+  height: 88vh; /* Scales nicely with viewport height */
+  max-height: 820px; /* Prevents excessive height on very tall screens */
+  display: flex; /* Uses flexbox to position hero content */
+  align-items: center; /* Vertically centers hero text block */
+  padding: 96px 40px 48px; /* Top padding clears navbar; side/bottom breathing room */
+  overflow: hidden; /* Clips any overflowing background elements */
+
+  /* ===================================================================== */
+  /* [IMAGE PLACEMENT #2: HERO SECTION BACKGROUND IMAGE]                    */
+  /* Replace url('hero-bg.jpg') with your actual hero image file path      */
+  /* ===================================================================== */
+  background-image: url(/img/BMW-YEE-2026-Packshot-FMA-Desktop-Logos_16to7.webp); /* Sets your hero photo as the background */
+  background-size: cover; /* Scales image to cover the entire hero area */
+  background-position: center center; /* Centers the hero image focal point */
+  background-repeat: no-repeat; /* Prevents background image tiling */
+} /* Closes hero-section */
+
+.hero-overlay {
+  /* Dark gradient vignette over the hero image */
+  position: absolute; /* Covers entire hero-section */
+  inset: 0; /* Shortcut for top: 0; right: 0; bottom: 0; left: 0 */
+  background: linear-gradient(
+    /* Directional linear gradient */ 90deg,
+    /* Left-to-right gradient matching dark left edge in screenshot */
+    rgba(0, 0, 0, 0.88) 0%,
+    /* Deep dark left side so white headline pops */ rgba(0, 0, 0, 0.62) 38%,
+    /* Gradual mid-left fade */ rgba(0, 0, 0, 0.22) 68%,
+    /* Lighter middle showing snowy trees */ rgba(0, 0, 0, 0.12) 100%
+      /* Subtle right-side tint preserving SUVs & right title */
+  ); /* Closes linear-gradient */
+  z-index: 1; /* Sits above background image but below text */
+  pointer-events: none; /* Allows clicks through to underlying elements */
+} /* Closes hero-overlay */
+
+.hero-content {
+  /* Centered wrapper for hero text column */
+  position: relative; /* Sits above .hero-overlay */
+  z-index: 2; /* Ensures crisp text above gradient */
+  width: 100%; /* Full width up to max-width */
+  max-width: 1440px; /* Matches navbar container alignment */
+  margin: 0 auto; /* Centers horizontally */
+} /* Closes hero-content */
+
+.hero-text-box {
+  /* Left-aligned text & CTA block */
+  max-width: 560px; /* Constrains line length for strong editorial typography */
+} /* Closes hero-text-box */
+
+.hero-title {
+  /* Main hero display heading */
+  font-size: clamp(
+    1.75rem,
+    3.2vw,
+    2.75rem
+  ); /* Fluid responsive size (~28px to ~44px) */
+  font-weight: 300; /* Light/thin uppercase display style like the screenshot */
+  letter-spacing: 0.04em; /* Subtle wide tracking for display headline */
+  line-height: 1.22; /* Clean vertical rhythm across two lines */
+  text-transform: uppercase; /* Enforces uppercase styling */
+  color: #ffffff; /* Pure white text */
+  margin-bottom: 18px; /* Space below headline before subtitle */
+} /* Closes hero-title */
+
+.hero-subtitle {
+  /* Offer description paragraph */
+  font-size: clamp(0.95rem, 1.25vw, 1.12rem); /* Fluid subtitle sizing */
+  font-weight: 300; /* Light/regular weight */
+  line-height: 1.45; /* Comfortable reading spacing */
+  color: rgba(255, 255, 255, 0.92); /* Soft white text */
+  margin-bottom: 28px; /* Space before CTA buttons */
+} /* Closes hero-subtitle */
+
+.hero-actions {
+  /* Row of CTA buttons */
+  display: flex; /* Places buttons side by side */
+  flex-wrap: wrap; /* Allows wrapping on very narrow screens */
+  align-items: center; /* Vertically aligns buttons */
+  gap: 16px; /* Space between "Offer details" and "Build yours" */
+} /* Closes hero-actions */
+
+.btn {
+  /* Shared button styles */
+  display: inline-flex; /* Centers label inside button */
+  align-items: center; /* Vertical centering */
+  justify-content: center; /* Horizontal centering */
+  min-width: 190px; /* Consistent button width on desktop */
+  padding: 13px 28px; /* Comfortable button padding */
+  font-size: 0.92rem; /* Button text size */
+  font-weight: 600; /* Semi-bold label for clarity */
+  border-radius: 2px; /* Sharp/minimal corners matching BMW UI */
+  cursor: pointer; /* Pointer cursor on hover */
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease; /* Smooth button transitions */
+} /* Closes .btn */
+
+.btn-primary {
+  /* Solid blue "Offer details" button */
+  background-color: #1c69d4; /* Signature BMW blue */
+  border: 1px solid #1c69d4; /* Matching border */
+  color: #ffffff; /* White button label */
+} /* Closes .btn-primary */
+
+.btn-primary:hover, /* Hover state for primary button */
+.btn-primary:focus-visible {
+  /* Keyboard focus state */
+  background-color: #1555b0; /* Darker BMW blue on hover */
+  border-color: #1555b0; /* Matching darker border */
+} /* Closes .btn-primary hover */
+
+.btn-outline {
+  /* Transparent outlined "Build yours" button */
+  background-color: rgba(
+    0,
+    0,
+    0,
+    0.25
+  ); /* Slight dark tint for contrast over photo */
+  border: 1px solid rgba(255, 255, 255, 0.75); /* Crisp light border */
+  color: #ffffff; /* White button label */
+} /* Closes .btn-outline */
+
+.btn-outline:hover, /* Hover state for outline button */
+.btn-outline:focus-visible {
+  /* Keyboard focus state */
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.16
+  ); /* Light translucent fill on hover */
+  border-color: #ffffff; /* Bright white border on hover */
+} /* Closes .btn-outline hover */
+
+.hero-disclaimer {
+  /* Bottom-right disclaimer text */
+  position: absolute; /* Positioned in bottom-right corner of hero */
+  right: 40px; /* Aligns with right edge padding */
+  bottom: 18px; /* Sits neatly near bottom edge */
+  z-index: 2; /* Above gradient overlay */
+  font-size: 0.72rem; /* Small fine-print size */
+  color: rgba(255, 255, 255, 0.78); /* Muted white text */
+  text-align: right; /* Right-aligned text */
+} /* Closes .hero-disclaimer */
+
+/* ================= RESPONSIVE: TABLET & SMALL DESKTOP (<= 1100px) ================= */
+@media (max-width: 1100px) {
+  /* Breakpoint for medium screens */
+  .site-header {
+    /* Slightly tighter horizontal padding */
+    padding: 0 24px; /* Reduced side padding */
+  } /* Closes .site-header */
+
+  .navbar-left {
+    /* Tighter gap between logo and nav */
+    gap: 20px; /* Reduced left gap */
+  } /* Closes .navbar-left */
+
+  .nav-list {
+    /* Tighter spacing between nav links */
+    gap: 16px; /* Reduced link spacing */
+  } /* Closes .nav-list */
+
+  .nav-link {
+    /* Slightly smaller nav font */
+    font-size: 0.85rem; /* Compact nav text */
+  } /* Closes .nav-link */
+
+  .dealer-text {
+    /* Hides long dealer label on mid-sized screens to prevent crowding */
+    display: none; /* Icon remains visible for dealer locator */
+  } /* Closes .dealer-text */
+
+  .hero-section {
+    /* Adjusts padding and height on tablets */
+    padding: 96px 24px 48px; /* Matches tablet header padding */
+    min-height: 540px; /* Slightly shorter minimum height */
+  } /* Closes .hero-section */
+
+  .hero-disclaimer {
+    /* Matches tablet right margin */
+    right: 24px; /* Aligns with hero right padding */
+  } /* Closes .hero-disclaimer */
+} /* Closes 1100px media query */
+
+/* ================= RESPONSIVE: MOBILE (<= 860px) ================= */
+@media (max-width: 860px) {
+  /* Breakpoint where desktop nav collapses into mobile menu */
+  .hamburger-btn {
+    /* Shows hamburger button on mobile */
+    display: flex; /* Displays stacked menu bars */
+  } /* Closes .hamburger-btn */
+
+  .main-nav {
+    /* Collapsible mobile dropdown menu */
+    position: absolute; /* Drops down below header bar */
+    top: 100%; /* Starts right below .site-header */
+    left: 0; /* Aligns with left edge of screen */
+    width: 100%; /* Full screen width */
+    background-color: rgba(
+      11,
+      13,
+      16,
+      0.97
+    ); /* Solid dark background so links are readable */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Bottom border for dropdown */
+    max-height: 0; /* Collapsed height when closed */
+    overflow: hidden; /* Hides links when collapsed */
+    transition: max-height 0.3s ease; /* Smooth slide-down transition */
+  } /* Closes .main-nav */
+
+  .nav-toggle:checked ~ .main-nav {
+    /* Expands menu when hamburger checkbox is checked */
+    max-height: 420px; /* Enough height to reveal all mobile nav links */
+  } /* Closes checked state */
+
+  .nav-list {
+    /* Stacks nav links vertically on mobile */
+    flex-direction: column; /* Vertical column layout */
+    align-items: stretch; /* Full-width link rows */
+    gap: 0; /* Uses borders instead of gaps */
+    padding: 8px 24px 16px; /* Inner mobile menu padding */
+  } /* Closes .nav-list */
+
+  .nav-item {
+    /* Individual mobile menu row */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12); /* Subtle row divider */
+  } /* Closes .nav-item */
+
+  .nav-link {
+    /* Mobile link sizing and layout */
+    justify-content: space-between; /* Pushes chevron to right edge on mobile */
+    padding: 14px 4px; /* Generous mobile tap target */
+    font-size: 1rem; /* Easy-to-read mobile font size */
+  } /* Closes .nav-link */
+
+  .navbar-right {
+    /* Tighter icon spacing on mobile */
+    gap: 12px; /* Compact icon gap */
+  } /* Closes .navbar-right */
+
+  .hero-section {
+    /* Mobile hero layout adjustments */
+    height: auto; /* Allows content to grow naturally on small screens */
+    min-height: 520px; /* Keeps strong visual presence */
+    padding: 112px 20px 56px; /* Extra top space below navbar */
+    align-items: flex-end; /* Positions text nicely in lower/middle area */
+    background-position: 72% center; /* Shifts focal point slightly so SUVs stay visible */
+  } /* Closes .hero-section */
+
+  .hero-overlay {
+    /* Stronger dark gradient on mobile for readable text over photo */
+    background: linear-gradient(
+      /* Top-to-bottom / angled dark scrim */ 180deg,
+      /* Vertical gradient */ rgba(0, 0, 0, 0.68) 0%,
+      /* Dark top behind navbar */ rgba(0, 0, 0, 0.78) 55%,
+      /* Darker middle/bottom behind text */ rgba(0, 0, 0, 0.9) 100%
+        /* Deepest dark at bottom */
+    ); /* Closes mobile linear-gradient */
+  } /* Closes .hero-overlay */
+
+  .hero-text-box {
+    /* Full width text block on mobile */
+    max-width: 100%; /* Uses available mobile width */
+  } /* Closes .hero-text-box */
+
+  .hero-actions {
+    /* Stacks buttons cleanly on small phones */
+    flex-direction: column; /* Vertical button stack */
+    align-items: stretch; /* Full-width buttons for easy tapping */
+    gap: 12px; /* Space between stacked buttons */
+  } /* Closes .hero-actions */
+
+  .btn {
+    /* Mobile button sizing */
+    width: 100%; /* Full width inside .hero-actions */
+    min-width: 0; /* Overrides desktop min-width */
+  } /* Closes .btn */
+
+  .hero-disclaimer {
+    /* Adjusts disclaimer position on mobile */
+    right: 20px; /* Matches mobile side padding */
+    bottom: 14px; /* Compact bottom offset */
+    font-size: 0.68rem; /* Slightly smaller fine print */
+  } /* Closes .hero-disclaimer */
+} /* Closes 860px media query */
+
+/* ================= RESPONSIVE: SMALL PHONES (<= 480px) ================= */
+@media (max-width: 480px) {
+  /* Breakpoint for compact phones */
+  .site-header {
+    /* Compact header padding */
+    padding: 0 16px; /* Narrower side margin */
+  } /* Closes .site-header */
+
+  .navbar-container {
+    /* Slightly shorter bar on small phones */
+    min-height: 72px; /* Compact header height */
+  } /* Closes .navbar-container */
+
+  .logo-img {
+    /* Slightly smaller roundel on narrow screens */
+    width: 42px; /* Compact width */
+    height: 42px; /* Compact height */
+  } /* Closes .logo-img */
+
+  .hero-section {
+    /* Compact side padding on small phones */
+    padding: 96px 16px 52px; /* Tighter side padding */
+  } /* Closes .hero-section */
+
+  .hero-disclaimer {
+    /* Aligns disclaimer with small phone padding */
+    right: 16px; /* Matches 16px hero padding */
+  } /* Closes .hero-disclaimer */
+} /* Closes 480px media query */
+
+/* ================= OFFERS SECTION STYLES ================= */
+.offers-section { /* Full-width white background section below hero */
+  background-color: #ffffff; /* Clean white surface matching screenshot */
+  color: #262626; /* Dark charcoal text color for section heading */
+  padding: 56px 40px 64px; /* Vertical and horizontal spacing on desktop */
+} /* Closes .offers-section */
+
+.offers-container { /* Centered wrapper aligning header and card grid */
+  max-width: 1440px; /* Matches navbar and hero container max-width */
+  margin: 0 auto; /* Centers container horizontally */
+} /* Closes .offers-container */
+
+.offers-header { /* Top bar with section title on left and button on right */
+  display: flex; /* Arranges heading and button side by side */
+  align-items: center; /* Vertically centers heading and button */
+  justify-content: space-between; /* Pushes heading left and button right */
+  gap: 20px; /* Minimum space between heading and button */
+  margin-bottom: 28px; /* Space above the 3-card grid */
+} /* Closes .offers-header */
+
+.offers-heading { /* "Discover offers around you." heading */
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem); /* Fluid heading size across screens */
+  font-weight: 300; /* Light modern display weight matching screenshot */
+  letter-spacing: -0.01em; /* Subtle tight tracking */
+  line-height: 1.2; /* Clean line height */
+  color: #1f2226; /* Deep neutral dark text */
+} /* Closes .offers-heading */
+
+.btn-see-all { /* Top-right "See all offers" button */
+  display: inline-flex; /* Centers button label */
+  align-items: center; /* Vertical centering */
+  justify-content: center; /* Horizontal centering */
+  min-width: 210px; /* Wide button proportion matching screenshot */
+  padding: 12px 24px; /* Comfortable button padding */
+  background-color: #1c69d4; /* Signature BMW blue */
+  border: 1px solid #1c69d4; /* Matching border */
+  border-radius: 2px; /* Crisp minimal corner radius */
+  color: #ffffff; /* White button label */
+  font-size: 0.9rem; /* Button text size */
+  font-weight: 600; /* Semi-bold label */
+  white-space: nowrap; /* Keeps label on one line */
+  transition: background-color 0.2s ease, border-color 0.2s ease; /* Smooth hover transition */
+} /* Closes .btn-see-all */
+
+.btn-see-all:hover, /* Hover state for "See all offers" */
+.btn-see-all:focus-visible { /* Keyboard focus state */
+  background-color: #1555b0; /* Darker BMW blue on hover */
+  border-color: #1555b0; /* Matching darker border */
+} /* Closes .btn-see-all hover */
+
+.offers-grid { /* 3-column grid for vehicle cards */
+  display: grid; /* CSS Grid layout */
+  grid-template-columns: repeat(3, 1fr); /* Three equal-width columns on desktop */
+  gap: 20px; /* Spacing between offer cards */
+} /* Closes .offers-grid */
+
+.offer-card { /* Individual tall vertical offer card */
+  position: relative; /* Positioning context for background image, scrim, and text */
+  min-height: 540px; /* Tall portrait card height matching screenshot */
+  display: flex; /* Flex column to anchor content at bottom */
+  align-items: flex-end; /* Aligns text block toward bottom of card */
+  overflow: hidden; /* Clips image zoom and overflowing content */
+  background-color: #14171c; /* Dark fallback background before image loads */
+} /* Closes .offer-card */
+
+.offer-card-img { /* Vehicle image inside offer card */
+  position: absolute; /* Fills the entire card frame */
+  inset: 0; /* Stretches to all four edges of .offer-card */
+  width: 100%; /* Full card width */
+  height: 100%; /* Full card height */
+  object-fit: cover; /* Crops cleanly without stretching or distortion */
+  object-position: center 35%; /* Keeps vehicle upper body/front well framed */
+  z-index: 0; /* Sits behind gradient scrim and text */
+  transition: transform 0.4s ease; /* Smooth zoom effect on card hover */
+} /* Closes .offer-card-img */
+
+.offer-card:hover .offer-card-img { /* Subtle image scale on card hover */
+  transform: scale(1.03); /* Gentle zoom for interactive polish */
+} /* Closes hover image zoom */
+
+.offer-card-scrim { /* Dark bottom gradient overlay for high text contrast */
+  position: absolute; /* Covers entire card */
+  inset: 0; /* Stretches to all four edges */
+  background: linear-gradient( /* Vertical gradient from transparent top to dark bottom */
+    180deg, /* Top-to-bottom direction */
+    rgba(0, 0, 0, 0.05) 0%, /* Clear upper area showing vehicle and scenery */
+    rgba(0, 0, 0, 0.25) 45%, /* Gentle mid-card darkening */
+    rgba(0, 0, 0, 0.82) 76%, /* Strong dark backdrop behind text */
+    rgba(0, 0, 0, 0.94) 100% /* Deepest dark near bottom button */
+  ); /* Closes linear-gradient */
+  z-index: 1; /* Sits above image and below text content */
+  pointer-events: none; /* Allows clicks through overlay */
+} /* Closes .offer-card-scrim */
+
+.offer-card-content { /* Text & button stack inside each card */
+  position: relative; /* Sits above image and scrim */
+  z-index: 2; /* Ensures crisp white typography */
+  width: 100%; /* Fills card width minus padding */
+  padding: 24px 22px 24px; /* Inner spacing around card copy and button */
+  color: #ffffff; /* White text over dark bottom scrim */
+} /* Closes .offer-card-content */
+
+.offer-year { /* Model year tag (e.g., 2027, 2026) */
+  display: inline-block; /* Allows padding and border around year */
+  font-size: 0.72rem; /* Compact badge size */
+  font-weight: 600; /* Semi-bold year text */
+  line-height: 1; /* Tight vertical height */
+  padding: 4px 6px; /* Small inner box padding */
+  border: 1px solid rgba(255, 255, 255, 0.55); /* Subtle bordered tag look matching screenshot */
+  color: #ffffff; /* White year text */
+  margin-bottom: 10px; /* Space below year tag before model name */
+} /* Closes .offer-year */
+
+.offer-model { /* Vehicle model title (e.g., X7 xDrive40i) */
+  font-size: 1.45rem; /* Prominent model title size */
+  font-weight: 400; /* Clean regular weight matching screenshot */
+  line-height: 1.25; /* Tight title line spacing */
+  color: #ffffff; /* Pure white title */
+  margin-bottom: 10px; /* Space before offer highlight */
+} /* Closes .offer-model */
+
+.offer-highlight { /* Bold offer line (e.g., Finance at 0.9% APR.) */
+  font-size: 0.95rem; /* Slightly emphasized offer line */
+  font-weight: 700; /* Bold weight matching screenshot */
+  line-height: 1.35; /* Clear readability */
+  color: #ffffff; /* Pure white text */
+  margin-bottom: 10px; /* Space before fine-print terms */
+} /* Closes .offer-highlight */
+
+.offer-terms { /* Offer description & expiration details */
+  font-size: 0.82rem; /* Smaller body copy size */
+  font-weight: 300; /* Light weight for supporting terms */
+  line-height: 1.45; /* Comfortable reading spacing */
+  color: rgba(255, 255, 255, 0.9); /* Slightly softened white for hierarchy */
+  margin-bottom: 20px; /* Space above "Offer details" button */
+} /* Closes .offer-terms */
+
+.offer-card-btn { /* Full-width outlined "Offer details" button inside card */
+  display: flex; /* Centers button label */
+  align-items: center; /* Vertical centering */
+  justify-content: center; /* Horizontal centering */
+  width: 100%; /* Spans full card content width */
+  padding: 12px 16px; /* Comfortable button height */
+  background-color: rgba(0, 0, 0, 0.35); /* Subtle dark fill over card bottom */
+  border: 1px solid rgba(255, 255, 255, 0.8); /* Crisp white outline */
+  border-radius: 2px; /* Minimal corner radius */
+  color: #ffffff; /* White button label */
+  font-size: 0.88rem; /* Button text size */
+  font-weight: 600; /* Semi-bold label */
+  transition: background-color 0.2s ease, border-color 0.2s ease; /* Smooth hover transition */
+} /* Closes .offer-card-btn */
+
+.offer-card-btn:hover, /* Hover state for card button */
+.offer-card-btn:focus-visible { /* Keyboard focus state */
+  background-color: rgba(255, 255, 255, 0.18); /* Translucent light fill on hover */
+  border-color: #ffffff; /* Bright solid white border */
+} /* Closes .offer-card-btn hover */
+
+/* ================= RESPONSIVE OFFERS: TABLET (<= 1024px) ================= */
+@media (max-width: 1024px) { /* Breakpoint for tablets and smaller laptops */
+  .offers-section { /* Adjusts section padding on tablets */
+    padding: 48px 24px 56px; /* Matches tablet side padding */
+  } /* Closes .offers-section */
+
+  .offers-grid { /* Switches from 3 columns to 2 columns on tablet */
+    grid-template-columns: repeat(2, 1fr); /* Two cards per row */
+    gap: 16px; /* Slightly tighter card gap */
+  } /* Closes .offers-grid */
+
+  .offer-card { /* Slightly more compact height on tablets */
+    min-height: 460px; /* Keeps cards balanced on medium screens */
+  } /* Closes .offer-card */
+} /* Closes 1024px media query */
+
+/* ================= RESPONSIVE OFFERS: MOBILE (<= 640px) ================= */
+@media (max-width: 640px) { /* Breakpoint for mobile phones */
+  .offers-section { /* Compact mobile section padding */
+    padding: 40px 16px 48px; /* Matches small-phone side margins */
+  } /* Closes .offers-section */
+
+  .offers-header { /* Stacks heading and "See all offers" button on mobile */
+    flex-direction: column; /* Vertical stack */
+    align-items: flex-start; /* Left-aligns heading and button */
+    gap: 14px; /* Space between heading and button */
+    margin-bottom: 22px; /* Space before stacked cards */
+  } /* Closes .offers-header */
+
+  .btn-see-all { /* Full-width button on mobile screens */
+    width: 100%; /* Easy tap target on phones */
+    min-width: 0; /* Overrides desktop min-width */
+  } /* Closes .btn-see-all */
+
+  .offers-grid { /* Single column layout on phones */
+    grid-template-columns: 1fr; /* One full-width card per row */
+    gap: 16px; /* Space between stacked cards */
+  } /* Closes .offers-grid */
+
+  .offer-card { /* Adjusted height for single-column mobile cards */
+    min-height: 420px; /* Prevents overly tall scrolling on small screens */
+  } /* Closes .offer-card */
+} /* Closes 640px media query */
+
+/* ================= FEATURE BANNERS SECTION STYLES ================= */
+.feature-banners { /* Container stacking the two full-width banners with a white gap */
+  display: flex; /* Flex column layout */
+  flex-direction: column; /* Stacks banners vertically */
+  gap: 24px; /* White space separating Banner 1 and Banner 2 */
+  background-color: #ffffff; /* White background visible in the gap between banners */
+  padding-bottom: 24px; /* Bottom white margin below second banner */
+} /* Closes .feature-banners */
+
+.promo-banner { /* Shared full-width banner container */
+  position: relative; /* Establishes positioning context for gradient overlay and content */
+  width: 100%; /* Spans full viewport width */
+  min-height: 470px; /* Banner height matching screenshot proportions */
+  display: flex; /* Uses flexbox to vertically center content */
+  align-items: center; /* Vertically centers text block */
+  padding: 48px 40px; /* Horizontal and vertical breathing room on desktop */
+  overflow: hidden; /* Prevents background or hover overflow */
+  background-color: #101215; /* Dark fallback color before image loads */
+  background-size: cover; /* Scales background image to cover full banner */
+  background-position: center center; /* Centers image by default */
+  background-repeat: no-repeat; /* Prevents image tiling */
+} /* Closes .promo-banner */
+
+.promo-banner--lease { /* Specific background image for Banner 1 (2026 BMW 330i xDRIVE SEDAN) */
+  /* ===================================================================== */
+  /* [IMAGE PLACEMENT #6: BANNER 1 BACKGROUND IMAGE (330i xDRIVE)]        */
+  /* Replace url('banner-330i.jpg') with your first banner image path     */
+  /* ===================================================================== */
+  background-image: url(/img/bmw4.webp); /* Sets red 330i sedan road image */
+  background-position: center 45%; /* Frames sedan and road cleanly */
+} /* Closes .promo-banner--lease */
+
+.promo-banner--award { /* Specific background image for Banner 2 (Consumer Reports award) */
+  /* ===================================================================== */
+  /* [IMAGE PLACEMENT #7: BANNER 2 BACKGROUND IMAGE (CONSUMER REPORTS)]   */
+  /* Replace url('banner-award.jpg') with your second banner image path    */
+  /* ===================================================================== */
+  background-image: url(/img/bmw5.webp); /* Sets silver BMW & CR badge image */
+  background-position: center center; /* Centers car and badge on desktop */
+} /* Closes .promo-banner--award */
+
+.promo-banner-overlay { /* Base dark gradient overlay over banner images */
+  position: absolute; /* Covers entire banner */
+  inset: 0; /* Stretches to top, right, bottom, and left edges */
+  z-index: 1; /* Sits above background image and below text */
+  pointer-events: none; /* Allows pointer events to pass through */
+} /* Closes .promo-banner-overlay */
+
+.promo-banner-overlay--lease { /* Left-heavy dark scrim for Banner 1 */
+  background: linear-gradient( /* Directional gradient */
+    90deg, /* Left-to-right gradient */
+    rgba(0, 0, 0, 0.90) 0%, /* Deep dark left side behind headline & lease terms */
+    rgba(0, 0, 0, 0.70) 42%, /* Gradual fade toward center */
+    rgba(0, 0, 0, 0.25) 68%, /* Lighter around car front */
+    rgba(0, 0, 0, 0.15) 100% /* Subtle right-edge tone */
+  ); /* Closes linear-gradient */
+} /* Closes .promo-banner-overlay--lease */
+
+.promo-banner-overlay--award { /* Left-heavy dark scrim for Banner 2 */
+  background: linear-gradient( /* Directional gradient */
+    90deg, /* Left-to-right gradient */
+    rgba(0, 0, 0, 0.86) 0%, /* Dark left side behind Consumer Reports headline */
+    rgba(0, 0, 0, 0.62) 46%, /* Smooth mid-banner transition */
+    rgba(0, 0, 0, 0.18) 75%, /* Clearer view of front grille and mountain road */
+    rgba(0, 0, 0, 0.08) 100% /* Keeps right-side award badge crisp and bright */
+  ); /* Closes linear-gradient */
+} /* Closes .promo-banner-overlay--award */
+
+.promo-banner-content { /* Centered wrapper for banner text column */
+  position: relative; /* Sits above gradient overlay */
+  z-index: 2; /* Ensures crisp text visibility */
+  width: 100%; /* Full width up to max-width */
+  max-width: 1440px; /* Matches navbar, hero, and offers container alignment */
+  margin: 0 auto; /* Centers content horizontally */
+} /* Closes .promo-banner-content */
+
+.promo-banner-text-box { /* Left-aligned text container inside banner */
+  max-width: 560px; /* Keeps text column compact on left side */
+} /* Closes .promo-banner-text-box */
+
+.promo-banner-text-box--wide { /* Slightly wider text box for two-line award statement */
+  max-width: 640px; /* Accommodates "Luxury Brand for 4 years in a row." cleanly */
+} /* Closes .promo-banner-text-box--wide */
+
+.promo-banner-title { /* Banner display headline */
+  font-size: clamp(1.45rem, 2.55vw, 2.2rem); /* Fluid responsive size (~23px to ~35px) */
+  font-weight: 300; /* Light display weight matching screenshot */
+  letter-spacing: 0.02em; /* Subtle tracking for uppercase/editorial look */
+  line-height: 1.25; /* Clean vertical spacing */
+  text-transform: uppercase; /* Matches uppercase banner headings */
+  color: #ffffff; /* Pure white text */
+  margin-bottom: 14px; /* Space below title before subtitle */
+} /* Closes .promo-banner-title */
+
+.promo-banner-subtitle { /* Supporting offer or disclaimer copy */
+  font-size: clamp(0.85rem, 1.05vw, 0.98rem); /* Fluid body text size */
+  font-weight: 300; /* Light/regular weight */
+  line-height: 1.45; /* Comfortable reading spacing */
+  color: rgba(255, 255, 255, 0.92); /* Soft white text */
+  margin-bottom: 24px; /* Space before action button */
+} /* Closes .promo-banner-subtitle */
+
+.promo-banner-actions { /* CTA button row */
+  display: flex; /* Flex layout for button(s) */
+  flex-wrap: wrap; /* Wraps if multiple buttons are added later */
+  gap: 14px; /* Spacing between buttons */
+} /* Closes .promo-banner-actions */
+
+.btn-banner-primary { /* Solid blue CTA button inside banners */
+  display: inline-flex; /* Centers button label */
+  align-items: center; /* Vertical centering */
+  justify-content: center; /* Horizontal centering */
+  min-width: 190px; /* Consistent button width on desktop */
+  padding: 12px 24px; /* Comfortable button padding */
+  background-color: #1c69d4; /* Signature BMW blue */
+  border: 1px solid #1c69d4; /* Matching border */
+  border-radius: 2px; /* Crisp minimal corners */
+  color: #ffffff; /* White button label */
+  font-size: 0.88rem; /* Button text size */
+  font-weight: 600; /* Semi-bold label */
+  transition: background-color 0.2s ease, border-color 0.2s ease; /* Smooth hover transition */
+} /* Closes .btn-banner-primary */
+
+.btn-banner-primary:hover, /* Hover state for banner button */
+.btn-banner-primary:focus-visible { /* Keyboard focus state */
+  background-color: #1555b0; /* Darker BMW blue on hover */
+  border-color: #1555b0; /* Matching darker border */
+} /* Closes .btn-banner-primary hover */
+
+/* ================= RESPONSIVE BANNERS: TABLET (<= 1024px) ================= */
+@media (max-width: 1024px) { /* Breakpoint for tablet viewports */
+  .promo-banner { /* Adjusts padding and height on tablets */
+    padding: 40px 24px; /* Matches tablet side padding */
+    min-height: 400px; /* Slightly shorter height for medium screens */
+  } /* Closes .promo-banner */
+
+  .promo-banner--lease { /* Shifts focal point slightly right on medium screens */
+    background-position: 72% center; /* Keeps 330i sedan visible beside text */
+  } /* Closes .promo-banner--lease */
+
+  .promo-banner--award { /* Shifts focal point slightly right on medium screens */
+    background-position: 76% center; /* Keeps car and badge well framed */
+  } /* Closes .promo-banner--award */
+} /* Closes 1024px media query */
+
+/* ================= RESPONSIVE BANNERS: MOBILE (<= 640px) ================= */
+@media (max-width: 640px) { /* Breakpoint for mobile phones */
+  .feature-banners { /* Slightly tighter gap on small phones */
+    gap: 16px; /* Compact vertical separation */
+    padding-bottom: 16px; /* Compact bottom spacing */
+  } /* Closes .feature-banners */
+
+  .promo-banner { /* Mobile banner layout adjustments */
+    padding: 36px 16px; /* Matches small-phone side margins */
+    min-height: 360px; /* Balanced mobile height */
+    align-items: flex-end; /* Anchors copy cleanly in lower area of mobile banner */
+  } /* Closes .promo-banner */
+
+  .promo-banner-overlay--lease, /* Stronger top-to-bottom scrim on mobile for readability */
+  .promo-banner-overlay--award { /* Applies matching mobile contrast scrim to both banners */
+    background: linear-gradient( /* Vertical gradient on small screens */
+      180deg, /* Top-to-bottom direction */
+      rgba(0, 0, 0, 0.35) 0%, /* Allows top portion of photo/badge to show */
+      rgba(0, 0, 0, 0.75) 55%, /* Darker middle behind text */
+      rgba(0, 0, 0, 0.92) 100% /* Deepest dark at bottom */
+    ); /* Closes mobile linear-gradient */
+  } /* Closes mobile banner overlays */
+
+  .promo-banner-text-box, /* Full-width text block on phones */
+  .promo-banner-text-box--wide { /* Overrides wide max-width on mobile */
+    max-width: 100%; /* Uses full mobile width */
+  } /* Closes mobile text boxes */
+
+  .btn-banner-primary { /* Full-width mobile button for easy tapping */
+    width: 100%; /* Spans full width of text box */
+    min-width: 0; /* Overrides desktop min-width */
+  } /* Closes .btn-banner-primary */
+} /* Closes 640px media query */
+
+/* ================= MODEL & LOYALTY BANNERS STYLES ================= */
+.showcase-banners { /* Container stacking the iX3 and Loyalty banners with a white divider gap */
+  display: flex; /* Flex column layout */
+  flex-direction: column; /* Stacks banners vertically */
+  gap: 24px; /* White separation gap matching previous section */
+  background-color: #ffffff; /* White background visible between the two banners */
+  padding-bottom: 24px; /* Bottom white spacing below the Loyalty banner */
+} /* Closes .showcase-banners */
+
+.showcase-banner { /* Shared full-width banner frame */
+  position: relative; /* Positioning context for overlay and content */
+  width: 100%; /* Spans full viewport width */
+  min-height: 490px; /* Banner height matching screenshot proportions */
+  display: flex; /* Uses flexbox to align inner content */
+  align-items: center; /* Vertically centers text block on desktop */
+  padding: 48px 40px; /* Horizontal and vertical breathing room */
+  overflow: hidden; /* Clips any overflowing background edges */
+  background-color: #111418; /* Dark fallback color before images load */
+  background-size: cover; /* Scales image to fill entire banner */
+  background-position: center center; /* Default center focal point */
+  background-repeat: no-repeat; /* Prevents background image tiling */
+} /* Closes .showcase-banner */
+
+.showcase-banner--ix3 { /* Background image rule for THE iX3 banner */
+  /* ===================================================================== */
+  /* [IMAGE PLACEMENT #8: BANNER 3 BACKGROUND IMAGE (THE iX3)]             */
+  /* Replace url('banner-ix3.jpg') with your iX3 image file path           */
+  /* ===================================================================== */
+  background-image: url(/img/bmw6.webp); /* Sets blue BMW iX3 & World Car trophy image */
+  background-position: center center; /* Keeps centered front grille and right trophy visible */
+} /* Closes .showcase-banner--ix3 */
+
+.showcase-banner--loyalty { /* Background image rule for BMW loyalty offer banner */
+  /* ===================================================================== */
+  /* [IMAGE PLACEMENT #9: BANNER 4 BACKGROUND IMAGE (BMW LOYALTY OFFER)]   */
+  /* Replace url('banner-loyalty.jpg') with your loyalty image file path   */
+  /* ===================================================================== */
+  background-image: url(/img/bmw7.webp); /* Sets driver portrait beside BMW image */
+  background-position: center 25%; /* Frames driver's face and vehicle cleanly */
+} /* Closes .showcase-banner--loyalty */
+
+.showcase-overlay { /* Base gradient scrim layer */
+  position: absolute; /* Covers entire banner */
+  inset: 0; /* Stretches to top, right, bottom, and left edges */
+  z-index: 1; /* Sits above background photo and below text */
+  pointer-events: none; /* Allows clicks through overlay */
+} /* Closes .showcase-overlay */
+
+.showcase-overlay--ix3 { /* Light-to-medium left gradient preserving bright sky & iX3 photo */
+  background: linear-gradient( /* Directional left-to-right gradient */
+    90deg, /* Left-to-right direction */
+    rgba(16, 28, 44, 0.42) 0%, /* Subtle cool dark tint on left behind white iX3 text */
+    rgba(16, 28, 44, 0.18) 38%, /* Fades quickly so sky and blue iX3 stay crisp */
+    rgba(0, 0, 0, 0.0) 65%, /* Completely clear over centered vehicle */
+    rgba(0, 0, 0, 0.08) 100% /* Gentle contrast boost for right-side trophy text */
+  ); /* Closes linear-gradient */
+} /* Closes .showcase-overlay--ix3 */
+
+.showcase-overlay--loyalty { /* Deep dark left gradient matching dark architectural background */
+  background: linear-gradient( /* Directional left-to-right gradient */
+    90deg, /* Left-to-right direction */
+    rgba(0, 0, 0, 0.92) 0%, /* Deep black on left edge behind loyalty text */
+    rgba(0, 0, 0, 0.72) 34%, /* Smooth fade before driver subject */
+    rgba(0, 0, 0, 0.18) 56%, /* Clearer view of driver and car roof */
+    rgba(0, 0, 0, 0.06) 100% /* Natural lighting on right side */
+  ); /* Closes linear-gradient */
+} /* Closes .showcase-overlay--loyalty */
+
+.showcase-content { /* Centered max-width wrapper for text block */
+  position: relative; /* Sits above gradient scrim */
+  z-index: 2; /* Ensures crisp white typography */
+  width: 100%; /* Full width up to max-width */
+  max-width: 1440px; /* Aligns with navbar, hero, and previous sections */
+  margin: 0 auto; /* Centers horizontally */
+} /* Closes .showcase-content */
+
+.showcase-text-box { /* Left-aligned typography and CTA container */
+  max-width: 520px; /* Keeps text neatly in the left column */
+} /* Closes .showcase-text-box */
+
+.showcase-eyebrow { /* Small "THE" label above "iX3" */
+  display: block; /* Places "THE" on its own line above display title */
+  font-size: 0.78rem; /* Small uppercase eyebrow size */
+  font-weight: 600; /* Semi-bold for sharp legibility */
+  letter-spacing: 0.38em; /* Wide letter-spacing matching BMW model lockup */
+  text-transform: uppercase; /* Uppercase formatting */
+  color: #ffffff; /* Pure white text */
+  margin-bottom: 4px; /* Tight spacing directly above "iX3" */
+  padding-left: 4px; /* Slight optical alignment with the vertical stem of "i" */
+} /* Closes .showcase-eyebrow */
+
+.showcase-display-title { /* Oversized "iX3" headline */
+  font-size: clamp(4.2rem, 7.5vw, 6.6rem); /* Large fluid display size (~67px to ~105px) */
+  font-weight: 300; /* Sleek light geometric weight matching screenshot */
+  line-height: 0.95; /* Tight display line-height */
+  letter-spacing: -0.02em; /* Clean tight tracking for large numerals/letters */
+  color: #ffffff; /* Pure white text */
+  margin-bottom: 18px; /* Space before award subtitle */
+} /* Closes .showcase-display-title */
+
+.showcase-heading { /* "BMW loyalty offer." headline */
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem); /* Fluid heading size (~26px to ~36px) */
+  font-weight: 300; /* Light modern display weight */
+  line-height: 1.2; /* Clean line height */
+  color: #ffffff; /* Pure white text */
+  margin-bottom: 12px; /* Space before "Rewarding drivers like you." */
+} /* Closes .showcase-heading */
+
+.showcase-subtitle { /* Supporting subtitle paragraph */
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem); /* Fluid subtitle sizing */
+  font-weight: 400; /* Clean regular weight */
+  line-height: 1.4; /* Comfortable line spacing */
+  color: rgba(255, 255, 255, 0.95); /* Bright crisp white */
+  margin-bottom: 24px; /* Space before CTA button(s) */
+} /* Closes .showcase-subtitle */
+
+.showcase-subtitle--compact { /* Slightly smaller subtitle for Loyalty banner */
+  font-size: clamp(0.88rem, 1.05vw, 0.96rem); /* Subtle hierarchy under loyalty heading */
+  margin-bottom: 22px; /* Space before "Offer details" button */
+} /* Closes .showcase-subtitle--compact */
+
+.showcase-actions { /* Horizontal button group */
+  display: flex; /* Places buttons side by side */
+  flex-wrap: wrap; /* Wraps cleanly if space gets tight */
+  align-items: center; /* Vertically aligns buttons */
+  gap: 14px; /* Space between "Learn more" and "Build yours" */
+} /* Closes .showcase-actions */
+
+.btn-showcase { /* Shared button dimensions and typography */
+  display: inline-flex; /* Centers button text */
+  align-items: center; /* Vertical centering */
+  justify-content: center; /* Horizontal centering */
+  min-width: 190px; /* Matches screenshot button width */
+  padding: 12px 24px; /* Comfortable button padding */
+  font-size: 0.88rem; /* Crisp button label size */
+  font-weight: 600; /* Semi-bold label */
+  border-radius: 2px; /* Sharp minimal corner radius */
+  transition: background-color 0.2s ease, border-color 0.2s ease; /* Smooth hover transitions */
+} /* Closes .btn-showcase */
+
+.btn-showcase--primary { /* Solid BMW blue button ("Learn more" / "Offer details") */
+  background-color: #1c69d4; /* Signature BMW blue */
+  border: 1px solid #1c69d4; /* Matching border */
+  color: #ffffff; /* White button label */
+} /* Closes .btn-showcase--primary */
+
+.btn-showcase--primary:hover, /* Hover state for primary button */
+.btn-showcase--primary:focus-visible { /* Keyboard focus state */
+  background-color: #1555b0; /* Darker BMW blue on hover */
+  border-color: #1555b0; /* Matching darker border */
+} /* Closes .btn-showcase--primary hover */
+
+.btn-showcase--outline { /* Outlined "Build yours" button on iX3 banner */
+  background-color: rgba(0, 0, 0, 0.14); /* Subtle translucent tint for text legibility */
+  border: 1px solid rgba(255, 255, 255, 0.85); /* Crisp white border */
+  color: #ffffff; /* White button label */
+} /* Closes .btn-showcase--outline */
+
+.btn-showcase--outline:hover, /* Hover state for outline button */
+.btn-showcase--outline:focus-visible { /* Keyboard focus state */
+  background-color: rgba(255, 255, 255, 0.18); /* Soft white fill on hover */
+  border-color: #ffffff; /* Solid bright white border */
+} /* Closes .btn-showcase--outline hover */
+
+/* ================= RESPONSIVE SHOWCASE BANNERS: TABLET (<= 1024px) ================= */
+@media (max-width: 1024px) { /* Breakpoint for tablets and smaller laptops */
+  .showcase-banner { /* Adjusts padding and height for medium screens */
+    padding: 40px 24px; /* Matches tablet horizontal padding */
+    min-height: 410px; /* Proportional tablet banner height */
+  } /* Closes .showcase-banner */
+
+  .showcase-banner--ix3 { /* Keeps iX3 and trophy framed on narrower screens */
+    background-position: 62% center; /* Shifts focal point slightly right */
+  } /* Closes .showcase-banner--ix3 */
+
+  .showcase-banner--loyalty { /* Keeps driver centered-right on tablets */
+    background-position: 65% 25%; /* Prevents text overlap on tablet */
+  } /* Closes .showcase-banner--loyalty */
+} /* Closes 1024px media query */
+
+/* ================= RESPONSIVE SHOWCASE BANNERS: MOBILE (<= 640px) ================= */
+@media (max-width: 640px) { /* Breakpoint for mobile phones */
+  .showcase-banners { /* Compact vertical spacing on mobile */
+    gap: 16px; /* Tighter white gap between banners */
+    padding-bottom: 16px; /* Compact bottom spacing */
+  } /* Closes .showcase-banners */
+
+  .showcase-banner { /* Mobile banner layout adjustments */
+    padding: 36px 16px; /* Matches small-phone side padding */
+    min-height: 390px; /* Balanced mobile height */
+    align-items: flex-end; /* Positions text cleanly at bottom over dark gradient */
+  } /* Closes .showcase-banner */
+
+  .showcase-overlay--ix3, /* Vertical dark gradient on mobile for crisp readability */
+  .showcase-overlay--loyalty { /* Ensures white text pops on small mobile viewports */
+    background: linear-gradient( /* Top-to-bottom scrim */
+      180deg, /* Vertical gradient direction */
+      rgba(0, 0, 0, 0.15) 0%, /* Keeps top of vehicle/subject clearly visible */
+      rgba(0, 0, 0, 0.65) 52%, /* Darkens mid-to-lower zone behind text */
+      rgba(0, 0, 0, 0.90) 100% /* Deep dark bottom behind buttons */
+    ); /* Closes mobile linear-gradient */
+  } /* Closes mobile overlays */
+
+  .showcase-text-box { /* Uses full width on small phones */
+    max-width: 100%; /* Full mobile column width */
+  } /* Closes .showcase-text-box */
+
+  .showcase-actions { /* Stacks buttons cleanly on small phones */
+    flex-direction: column; /* Vertical button stack */
+    align-items: stretch; /* Full-width buttons */
+    gap: 12px; /* Space between stacked buttons */
+  } /* Closes .showcase-actions */
+
+  .btn-showcase { /* Full-width mobile button sizing */
+    width: 100%; /* Spans full card/banner text width */
+    min-width: 0; /* Overrides desktop min-width */
+  } /* Closes .btn-showcase */
+} /* Closes 640px media query */
+
+/* ================= READY TO FIND YOUR NEXT BMW SECTION STYLES ================= */
+.find-bmw-section { /* Full-width white background section */
+  background-color: #ffffff; /* Clean white surface matching screenshot */
+  color: #1f2226; /* Deep neutral charcoal text color */
+  padding: 56px 40px 64px; /* Vertical and horizontal padding on desktop */
+} /* Closes .find-bmw-section */
+
+.find-bmw-container { /* Centered wrapper for heading and 4-column grid */
+  max-width: 1280px; /* Keeps 4-column layout balanced and crisp */
+  margin: 0 auto; /* Centers container horizontally */
+} /* Closes .find-bmw-container */
+
+.find-bmw-header { /* Centered section title area */
+  text-align: center; /* Centers heading and subtitle */
+  margin-bottom: 52px; /* Generous space before the 4 icons */
+} /* Closes .find-bmw-header */
+
+.find-bmw-heading { /* "Ready to find your next BMW?" heading */
+  font-size: clamp(1.65rem, 2.7vw, 2.25rem); /* Fluid display heading size */
+  font-weight: 300; /* Light modern weight matching screenshot */
+  line-height: 1.25; /* Clean vertical spacing */
+  color: #1f2226; /* Dark charcoal text */
+  margin-bottom: 10px; /* Small space above subtitle */
+} /* Closes .find-bmw-heading */
+
+.find-bmw-subtitle { /* Supporting subtitle below heading */
+  font-size: 0.92rem; /* Clean body copy size */
+  font-weight: 400; /* Regular weight */
+  color: #4a4f55; /* Soft muted dark gray */
+} /* Closes .find-bmw-subtitle */
+
+.find-bmw-grid { /* 4-column responsive grid */
+  display: grid; /* CSS Grid layout */
+  grid-template-columns: repeat(4, 1fr); /* Four equal columns on desktop */
+  gap: 32px; /* Spacing between columns */
+  text-align: center; /* Centers icon, title, and link inside each column */
+} /* Closes .find-bmw-grid */
+
+.find-bmw-item { /* Individual action column */
+  display: flex; /* Vertical flex layout */
+  flex-direction: column; /* Stacks icon, title, and link vertically */
+  align-items: center; /* Centers all child elements horizontally */
+} /* Closes .find-bmw-item */
+
+.find-bmw-icon { /* Icon container above each title */
+  width: 56px; /* Fixed icon box width */
+  height: 56px; /* Fixed icon box height */
+  color: #26292e; /* Crisp dark line-art stroke color */
+  margin-bottom: 20px; /* Space between icon and title */
+} /* Closes .find-bmw-icon */
+
+.find-bmw-icon svg { /* Makes SVG fill its container cleanly */
+  width: 100%; /* Full container width */
+  height: 100%; /* Full container height */
+  display: block; /* Removes inline gap */
+} /* Closes .find-bmw-icon svg */
+
+.find-bmw-item-title { /* Item heading (e.g., "Design your vehicle.") */
+  font-size: 1.05rem; /* Balanced sub-heading size */
+  font-weight: 400; /* Regular light weight matching screenshot */
+  color: #1f2226; /* Dark charcoal text */
+  margin-bottom: 12px; /* Space above action link */
+} /* Closes .find-bmw-item-title */
+
+.text-chevron-link { /* Reusable inline link with chevron arrow (used in both sections) */
+  display: inline-flex; /* Aligns link label and chevron */
+  align-items: center; /* Vertically centers label and arrow */
+  gap: 6px; /* Small space before chevron */
+  font-size: 0.85rem; /* Crisp link text size */
+  font-weight: 700; /* Bold weight matching BMW link style */
+  color: #1f2226; /* Dark text color */
+  transition: color 0.2s ease, opacity 0.2s ease; /* Smooth hover transition */
+} /* Closes .text-chevron-link */
+
+.text-chevron-link:hover, /* Hover state for chevron link */
+.text-chevron-link:focus-visible { /* Keyboard focus state */
+  color: #1c69d4; /* Highlights in BMW blue on hover */
+} /* Closes .text-chevron-link hover */
+
+/* ================= BMW FINANCIAL SERVICES SPLIT SECTION STYLES ================= */
+.financial-section { /* Full-width white background section */
+  background-color: #ffffff; /* Clean white surface */
+  color: #1f2226; /* Dark charcoal text */
+  padding: 24px 40px 80px; /* Comfortable breathing room below shopping tools */
+} /* Closes .financial-section */
+
+.financial-container { /* Centered two-column split layout */
+  max-width: 1320px; /* Matches editorial layout width */
+  margin: 0 auto; /* Centers horizontally */
+  display: grid; /* CSS Grid for left image / right text split */
+  grid-template-columns: 1.15fr 0.85fr; /* Gives image slightly more width like screenshot */
+  align-items: center; /* Vertically centers right-side text with photo */
+  gap: 64px; /* Generous horizontal gap between image and text */
+} /* Closes .financial-container */
+
+.financial-media { /* Image column wrapper */
+  width: 100%; /* Full column width */
+  overflow: hidden; /* Clips clean edges */
+  background-color: #f2f3f5; /* Subtle neutral fallback before image loads */
+} /* Closes .financial-media */
+
+.financial-img { /* Couple & BMW SUV image styling */
+  width: 100%; /* Scales fluidly across all screen widths */
+  height: auto; /* Preserves natural image aspect ratio */
+  display: block; /* Removes bottom inline gap */
+  object-fit: cover; /* Ensures crisp framing */
+} /* Closes .financial-img */
+
+.financial-content { /* Right-side text column */
+  max-width: 480px; /* Keeps line lengths comfortable to read */
+} /* Closes .financial-content */
+
+.financial-heading { /* "All in. Simply smart. BMW Financial Services." heading */
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem); /* Fluid heading size */
+  font-weight: 300; /* Light modern display weight */
+  line-height: 1.25; /* Clean two-line rhythm */
+  color: #1f2226; /* Dark charcoal text */
+  margin-bottom: 18px; /* Space before paragraph */
+} /* Closes .financial-heading */
+
+.financial-text { /* Supporting Financial Services paragraph */
+  font-size: 0.9rem; /* Readable editorial body size */
+  font-weight: 400; /* Regular weight */
+  line-height: 1.55; /* Comfortable line spacing */
+  color: #3f444a; /* Soft neutral dark gray */
+  margin-bottom: 22px; /* Space before "Learn more >" link */
+} /* Closes .financial-text */
+
+/* ================= RESPONSIVE: TABLET (<= 1024px) ================= */
+@media (max-width: 1024px) { /* Breakpoint for tablets and smaller laptops */
+  .find-bmw-section { /* Adjusts padding on tablet */
+    padding: 48px 24px 52px; /* Matches tablet side padding */
+  } /* Closes .find-bmw-section */
+
+  .find-bmw-grid { /* Switches 4 columns to 2x2 grid on tablet */
+    grid-template-columns: repeat(2, 1fr); /* Two columns per row */
+    gap: 36px 24px; /* Vertical and horizontal spacing */
+  } /* Closes .find-bmw-grid */
+
+  .financial-section { /* Adjusts padding on tablet */
+    padding: 20px 24px 64px; /* Matches tablet side padding */
+  } /* Closes .financial-section */
+
+  .financial-container { /* Tighter gap between image and text on tablet */
+    grid-template-columns: 1fr 1fr; /* Equal 50/50 split on medium screens */
+    gap: 36px; /* Reduced horizontal gap */
+  } /* Closes .financial-container */
+} /* Closes 1024px media query */
+
+/* ================= RESPONSIVE: MOBILE (<= 640px) ================= */
+@media (max-width: 640px) { /* Breakpoint for mobile phones */
+  .find-bmw-section { /* Compact mobile padding */
+    padding: 40px 16px 44px; /* Matches small-phone side margins */
+  } /* Closes .find-bmw-section */
+
+  .find-bmw-header { /* Tighter bottom margin on mobile */
+    margin-bottom: 36px; /* Compact spacing before stacked items */
+  } /* Closes .find-bmw-header */
+
+  .find-bmw-grid { /* Single column stack on phones */
+    grid-template-columns: 1fr; /* One centered item per row */
+    gap: 32px; /* Clear vertical spacing between items */
+  } /* Closes .find-bmw-grid */
+
+  .financial-section { /* Compact mobile padding */
+    padding: 16px 16px 56px; /* Matches small-phone side margins */
+  } /* Closes .financial-section */
+
+  .financial-container { /* Stacks image above text on mobile */
+    grid-template-columns: 1fr; /* Single-column vertical stack */
+    gap: 28px; /* Space between photo and text block */
+  } /* Closes .financial-container */
+
+  .financial-content { /* Allows full width on mobile */
+    max-width: 100%; /* Uses full mobile column width */
+  } /* Closes .financial-content */
+} /* Closes 640px media query */
+
+/* ================= FOOTER SECTION STYLES ================= */
+.site-footer { /* Full-width light footer container */
+  background-color: #f7f7f7; /* Very light neutral gray matching screenshot footer */
+  color: #1f2226; /* Dark charcoal text for strong legibility */
+  padding: 28px 40px 44px; /* Top, side, and bottom padding on desktop */
+  border-top: 1px solid #e5e7eb; /* Subtle top border separating footer from page content */
+} /* Closes .site-footer */
+
+.footer-container { /* Centered wrapper for all footer rows */
+  max-width: 1360px; /* Wide desktop container matching screenshot alignment */
+  margin: 0 auto; /* Centers footer horizontally */
+} /* Closes .footer-container */
+
+/* ================= SERIES BAR STYLES ================= */
+.footer-series-bar { /* Top row containing "Select a Series" and series list */
+  display: flex; /* Horizontal flex layout on desktop */
+  align-items: center; /* Vertically aligns label and series links */
+  flex-wrap: wrap; /* Allows wrapping on medium/small viewports */
+  gap: 18px; /* Space between "Select a Series" and first series item */
+  padding-bottom: 36px; /* Space below series bar before 4-column sitemap */
+} /* Closes .footer-series-bar */
+
+.footer-series-label { /* "Select a Series" text */
+  font-size: 0.72rem; /* Compact label size matching screenshot */
+  font-weight: 400; /* Regular weight */
+  color: #55595e; /* Muted gray label color */
+  white-space: nowrap; /* Keeps label on one line */
+} /* Closes .footer-series-label */
+
+.footer-series-list { /* Horizontal row of BMW series links */
+  display: flex; /* Flex layout for series items */
+  align-items: center; /* Vertical alignment */
+  flex-wrap: wrap; /* Wraps series items cleanly across rows if needed */
+  gap: 20px; /* Horizontal spacing between series codes */
+} /* Closes .footer-series-list */
+
+.footer-series-link { /* Individual series link (X1, X2, 3, iX3, BMW M, etc.) */
+  font-size: 0.78rem; /* Crisp small link size */
+  font-weight: 700; /* Bold weight matching screenshot */
+  color: #1f2226; /* Dark text color */
+  white-space: nowrap; /* Prevents breaking inside a code like "BMW M" */
+  transition: color 0.2s ease; /* Smooth hover color transition */
+} /* Closes .footer-series-link */
+
+.footer-series-link:hover, /* Hover state for series link */
+.footer-series-link:focus-visible { /* Keyboard focus state */
+  color: #1c69d4; /* Highlights in BMW blue */
+} /* Closes .footer-series-link hover */
+
+/* ================= 4-COLUMN SITEMAP STYLES ================= */
+.footer-columns { /* 4-column grid for footer navigation categories */
+  display: grid; /* CSS Grid layout */
+  grid-template-columns: repeat(4, 1fr); /* Four equal columns on desktop */
+  gap: 32px; /* Column spacing */
+  padding-bottom: 44px; /* Space before social icons row */
+} /* Closes .footer-columns */
+
+.footer-col-heading { /* Column category title (e.g., "The BMW Difference") */
+  font-size: 0.74rem; /* Small category heading matching screenshot */
+  font-weight: 700; /* Bold heading weight */
+  color: #4a4f55; /* Medium-dark gray category heading */
+  margin-bottom: 16px; /* Space before link list */
+} /* Closes .footer-col-heading */
+
+.footer-col-list { /* Vertical stack of links inside each column */
+  display: flex; /* Flex column layout */
+  flex-direction: column; /* Stacks links vertically */
+  gap: 10px; /* Vertical spacing between footer links */
+} /* Closes .footer-col-list */
+
+.footer-col-link { /* Individual sitemap link */
+  font-size: 0.78rem; /* Compact readable link size */
+  font-weight: 600; /* Semi-bold weight matching screenshot */
+  line-height: 1.35; /* Clean line spacing */
+  color: #1f2226; /* Dark charcoal link text */
+  transition: color 0.2s ease; /* Smooth hover transition */
+} /* Closes .footer-col-link */
+
+.footer-col-link:hover, /* Hover state for column link */
+.footer-col-link:focus-visible { /* Keyboard focus state */
+  color: #1c69d4; /* BMW blue highlight on hover */
+} /* Closes .footer-col-link hover */
+
+/* ================= SOCIAL & OPTIONAL IMAGE STYLES ================= */
+.footer-social-row { /* Row for social icons and optional image */
+  display: flex; /* Flex layout */
+  align-items: center; /* Vertical centering */
+  justify-content: space-between; /* Socials on left, optional image on right */
+  flex-wrap: wrap; /* Allows wrapping on narrow screens */
+  gap: 16px; /* Spacing between elements */
+  padding-bottom: 28px; /* Space above legal links */
+} /* Closes .footer-social-row */
+
+.footer-socials { /* Horizontal row of social media icons */
+  display: flex; /* Aligns social icons side by side */
+  align-items: center; /* Vertical centering */
+  gap: 18px; /* Spacing between social icons */
+} /* Closes .footer-socials */
+
+.footer-social-link { /* Individual social icon link */
+  display: inline-flex; /* Centers SVG icon */
+  align-items: center; /* Vertical centering */
+  justify-content: center; /* Horizontal centering */
+  width: 18px; /* Compact icon width */
+  height: 18px; /* Compact icon height */
+  color: #1f2226; /* Dark charcoal icon color */
+  transition: color 0.2s ease, transform 0.15s ease; /* Smooth hover transition */
+} /* Closes .footer-social-link */
+
+.footer-social-link svg { /* Scales SVG inside social link */
+  width: 100%; /* Full link width */
+  height: 100%; /* Full link height */
+  display: block; /* Removes baseline gap */
+} /* Closes .footer-social-link svg */
+
+.footer-social-link:hover, /* Hover state for social links */
+.footer-social-link:focus-visible { /* Keyboard focus state */
+  color: #1c69d4; /* BMW blue on hover */
+  transform: translateY(-1px); /* Subtle upward lift */
+} /* Closes .footer-social-link hover */
+
+.footer-optional-img { /* Styling for optional image placed in footer */
+  display: none; /* Hidden by default since screenshot shows only social icons here */
+  max-height: 28px; /* Keeps optional footer image compact */
+  width: auto; /* Preserves aspect ratio */
+} /* Closes .footer-optional-img */
+
+/* ================= LEGAL & COPYRIGHT STYLES ================= */
+.footer-bottom { /* Container for legal rows and copyright line */
+  display: flex; /* Flex column layout */
+  flex-direction: column; /* Stacks legal rows and copyright vertically */
+  gap: 10px; /* Spacing between rows */
+} /* Closes .footer-bottom */
+
+.footer-legal-row { /* Row of legal links */
+  display: flex; /* Horizontal flex layout */
+  align-items: center; /* Vertical alignment */
+  flex-wrap: wrap; /* Wraps legal links gracefully across screen sizes */
+  gap: 8px 20px; /* Row gap and horizontal link gap */
+} /* Closes .footer-legal-row */
+
+.footer-legal-row--secondary { /* Second row of legal links */
+  margin-bottom: 6px; /* Extra breathing room above copyright text */
+} /* Closes .footer-legal-row--secondary */
+
+.footer-legal-link { /* Individual legal/policy link */
+  display: inline-flex; /* Aligns text and optional external arrow */
+  align-items: center; /* Vertical alignment */
+  gap: 2px; /* Tight spacing before external arrow */
+  font-size: 0.74rem; /* Small legal link size */
+  font-weight: 600; /* Semi-bold weight matching screenshot */
+  color: #1f2226; /* Dark text color */
+  transition: color 0.2s ease; /* Smooth hover transition */
+} /* Closes .footer-legal-link */
+
+.footer-legal-link:hover, /* Hover state for legal links */
+.footer-legal-link:focus-visible { /* Keyboard focus state */
+  color: #1c69d4; /* BMW blue on hover */
+} /* Closes .footer-legal-link hover */
+
+.footer-copyright { /* Bottom copyright & trademark notice */
+  font-size: 0.72rem; /* Compact fine-print size */
+  font-weight: 400; /* Regular weight */
+  color: #3a3e44; /* Dark gray copyright text */
+  line-height: 1.45; /* Comfortable line spacing */
+} /* Closes .footer-copyright */
+
+/* ================= RESPONSIVE FOOTER: TABLET (<= 1024px) ================= */
+@media (max-width: 1024px) { /* Breakpoint for tablets and smaller laptops */
+  .site-footer { /* Adjusts footer padding on tablet */
+    padding: 28px 24px 40px; /* Matches tablet side padding */
+  } /* Closes .site-footer */
+
+  .footer-columns { /* Switches 4 columns to 2x2 grid on tablet */
+    grid-template-columns: repeat(2, 1fr); /* Two columns per row */
+    gap: 28px 24px; /* Vertical and horizontal spacing */
+    padding-bottom: 36px; /* Slightly tighter bottom spacing */
+  } /* Closes .footer-columns */
+} /* Closes 1024px media query */
+
+/* ================= RESPONSIVE FOOTER: MOBILE (<= 640px) ================= */
+@media (max-width: 640px) { /* Breakpoint for mobile phones */
+  .site-footer { /* Compact mobile footer padding */
+    padding: 24px 16px 36px; /* Matches small-phone side margins */
+  } /* Closes .site-footer */
+
+  .footer-series-bar { /* Stacks "Select a Series" above series list on phones */
+    flex-direction: column; /* Vertical stack */
+    align-items: flex-start; /* Left-aligned on mobile */
+    gap: 10px; /* Tighter gap between label and links */
+    padding-bottom: 28px; /* Compact bottom spacing */
+  } /* Closes .footer-series-bar */
+
+  .footer-series-list { /* Slightly tighter spacing between series codes on phones */
+    gap: 10px 14px; /* Compact row and column gaps */
+  } /* Closes .footer-series-list */
+
+  .footer-columns { /* Single-column stack on phones */
+    grid-template-columns: 1fr; /* One column per row */
+    gap: 24px; /* Space between stacked footer categories */
+    padding-bottom: 32px; /* Compact spacing before social icons */
+  } /* Closes .footer-columns */
+
+  .footer-legal-row { /* Slightly tighter legal link spacing on phones */
+    gap: 8px 14px; /* Compact spacing between wrapped links */
+  } /* Closes .footer-legal-row */
+} /* Closes 640px media query */
